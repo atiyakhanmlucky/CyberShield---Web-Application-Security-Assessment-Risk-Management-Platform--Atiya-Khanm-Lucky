@@ -93,7 +93,7 @@ export const ScanHistory: React.FC<ScanHistoryProps> = ({
             <h1 style={{ fontSize: '1.75rem', fontWeight: 800, letterSpacing: '-0.02em' }}>
               Scan History & Audit Repository
             </h1>
-            <span className="badge badge-info">FR-1.14 & FR-1.17</span>
+            
           </div>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem', marginTop: '0.25rem' }}>
             Persistent storage of previous scans, scores, assessment requests, and role-governed audit logs.
@@ -203,7 +203,7 @@ export const ScanHistory: React.FC<ScanHistoryProps> = ({
                   <tr key={scan.id}>
                     <td>
                       <div>
-                        <div style={{ fontWeight: 600, color: '#f8fafc', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+                        <div style={{ fontWeight: 600, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
                           <Globe size={14} color="var(--cyan-primary)" />
                           <span>{scan.hostname}</span>
                         </div>
@@ -225,7 +225,7 @@ export const ScanHistory: React.FC<ScanHistoryProps> = ({
                     </td>
                     <td>
                       <div style={{ fontSize: '0.75rem' }}>
-                        <div style={{ color: '#cbd5e1' }}>{scan.sslInfo?.tls_version || 'TLS 1.3'}</div>
+                        <div style={{ color: 'var(--text-secondary)' }}>{scan.sslInfo?.tls_version || 'TLS 1.3'}</div>
                         <div style={{ color: 'var(--text-dim)', fontSize: '0.7rem' }}>{scan.sslInfo?.cipher || 'AES-256-GCM'}</div>
                       </div>
                     </td>
@@ -291,9 +291,9 @@ export const ScanHistory: React.FC<ScanHistoryProps> = ({
         <>
           {canViewAuditLogs ? (
             <div className="glass-panel" style={{ padding: '0.5rem', overflowX: 'auto' }}>
-              <div style={{ padding: '0.85rem 1rem', background: 'rgba(15, 23, 42, 0.6)', borderBottom: '1px solid var(--border-subtle)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div style={{ padding: '0.85rem 1rem', background: 'var(--bg-elevated)', borderBottom: '1px solid var(--border-subtle)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span style={{ fontSize: '0.785rem', color: 'var(--text-dim)', fontWeight: 600 }}>
-                  TAMPER-EVIDENT SECURE AUDIT LOGS (FR-1.17)
+                  TAMPER-EVIDENT SECURE AUDIT LOGS
                 </span>
                 <span className="badge badge-info" style={{ fontSize: '0.68rem' }}>
                   AUTHORIZED: {currentUser.role.toUpperCase()}
@@ -324,7 +324,7 @@ export const ScanHistory: React.FC<ScanHistoryProps> = ({
                           {log.timestamp}
                         </td>
                         <td>
-                          <span style={{ fontWeight: 600, color: '#f8fafc', fontSize: '0.825rem' }}>{log.user}</span>
+                          <span style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: '0.825rem' }}>{log.user}</span>
                         </td>
                         <td>
                           <span className="badge badge-info" style={{ fontSize: '0.68rem', textTransform: 'capitalize' }}>
@@ -339,7 +339,7 @@ export const ScanHistory: React.FC<ScanHistoryProps> = ({
                         <td>
                           <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{log.target}</span>
                         </td>
-                        <td style={{ fontSize: '0.785rem', color: '#cbd5e1' }}>
+                        <td style={{ fontSize: '0.785rem', color: 'var(--text-secondary)' }}>
                           {log.details}
                         </td>
                       </tr>
@@ -366,7 +366,7 @@ export const ScanHistory: React.FC<ScanHistoryProps> = ({
                 Access Restricted: Security Clearance Required
               </h2>
               <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: 1.6, marginBottom: '1.5rem' }}>
-                Under FR-1.2 Role-Based Access Control policy, tamper-evident security audit trails are restricted to 
+                Under Role-Based Access Control policy, tamper-evident security audit trails are restricted to 
                 <strong> Security Assessor</strong>, <strong>Security Manager</strong>, and <strong>Administrator</strong> roles. 
                 Your active role is <span className="badge badge-secondary" style={{ textTransform: 'capitalize' }}>{currentUser.role}</span>.
               </p>
@@ -388,9 +388,9 @@ export const ScanHistory: React.FC<ScanHistoryProps> = ({
       {/* Assessment Inquiries View (Manager & Assessor & Admin) */}
       {activeTab === 'inquiries' && canViewInquiries && (
         <div className="glass-panel" style={{ padding: '0.5rem', overflowX: 'auto' }}>
-          <div style={{ padding: '0.85rem 1rem', background: 'rgba(15, 23, 42, 0.6)', borderBottom: '1px solid var(--border-subtle)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div style={{ padding: '0.85rem 1rem', background: 'var(--bg-elevated)', borderBottom: '1px solid var(--border-subtle)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span style={{ fontSize: '0.785rem', color: 'var(--text-dim)', fontWeight: 600 }}>
-              INBOUND CUSTOMER ASSESSMENT PIPELINE (FR-1.13)
+              INBOUND CUSTOMER ASSESSMENT PIPELINE
             </span>
             <span className="badge badge-info" style={{ fontSize: '0.68rem' }}>
               MANAGEMENT PIPELINE
@@ -420,7 +420,7 @@ export const ScanHistory: React.FC<ScanHistoryProps> = ({
                   <tr key={req.id}>
                     <td>
                       <div>
-                        <div style={{ fontWeight: 600, color: '#f8fafc' }}>{req.organization}</div>
+                        <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{req.organization}</div>
                         <div style={{ fontSize: '0.725rem', color: 'var(--text-muted)' }}>
                           {req.contactName} ({req.contactEmail})
                         </div>
@@ -430,7 +430,7 @@ export const ScanHistory: React.FC<ScanHistoryProps> = ({
                       <span style={{ fontSize: '0.8rem', color: 'var(--cyan-primary)' }}>{req.targetUrl}</span>
                     </td>
                     <td>
-                      <span style={{ fontSize: '0.75rem', color: '#cbd5e1' }}>{req.complianceTarget}</span>
+                      <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>{req.complianceTarget}</span>
                     </td>
                     <td>
                       <span className={`badge ${req.priority === 'Urgent' ? 'badge-critical' : 'badge-info'}`} style={{ fontSize: '0.65rem' }}>

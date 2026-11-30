@@ -43,12 +43,12 @@ export const RequestModal: React.FC<RequestModalProps> = ({
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.25rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: 'linear-gradient(135deg, #06b6d4, #0284c7)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <Shield size={20} color="#ffffff" />
+            <div style={{ width: '38px', height: '38px', borderRadius: '8px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <Shield size={18} color="var(--accent-text)" />
             </div>
             <div>
               <h2 style={{ fontSize: '1.25rem', fontWeight: 800 }}>Request Full Security Assessment</h2>
-              <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>FR-1.11: Customer Conversion & Inbound Assessment Pipeline</p>
+              <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Customer Conversion & Inbound Assessment Pipeline</p>
             </div>
           </div>
           <button onClick={onClose} style={{ background: 'transparent', border: 'none', color: 'var(--text-dim)', cursor: 'pointer', padding: '0.25rem', display: 'flex', alignItems: 'center' }}>

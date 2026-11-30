@@ -284,7 +284,7 @@ export const BasicScanner: React.FC<BasicScannerProps> = ({
             <h1 style={{ fontSize: '1.75rem', fontWeight: 800, letterSpacing: '-0.02em' }}>
               Automated Basic Security Assessment
             </h1>
-            <span className="badge badge-info">Module 1 Scope</span>
+            <span className="badge badge-info">Automated Recon</span>
           </div>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem', marginTop: '0.25rem' }}>
             Safe, non-destructive checks: TLS certificates, HTTP redirection, 6 security headers, cookie flags, and banner leaks.
@@ -324,7 +324,7 @@ export const BasicScanner: React.FC<BasicScannerProps> = ({
         </div>
       </div>
 
-      {/* Role-Specific Workspace Banner (FR-1.1 & FR-1.2 RBAC) */}
+      {/* Role-Specific Workspace Banner (& RBAC) */}
       <div 
         style={{ 
           marginBottom: '1.25rem', 
@@ -362,7 +362,7 @@ export const BasicScanner: React.FC<BasicScannerProps> = ({
             width: '32px', 
             height: '32px', 
             borderRadius: '8px', 
-            background: 'rgba(255, 255, 255, 0.08)', 
+            background: 'var(--border-subtle)', 
             display: 'flex', 
             alignItems: 'center', 
             justifyContent: 'center' 
@@ -374,7 +374,7 @@ export const BasicScanner: React.FC<BasicScannerProps> = ({
             {currentUser.role === 'customer' && <Globe size={18} color="#10b981" />}
           </div>
           <div>
-            <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#f8fafc' }}>
+            <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-primary)' }}>
               {currentUser.role === 'admin' && 'Security Administrator Portal (MD. Abu Nayem - ID: 232-35-332)'}
               {currentUser.role === 'developer' && 'Remediation Developer Hub (Alex Rivera - GlobalMart Retail Ltd)'}
               {currentUser.role === 'assessor' && 'Security Assessor Workbench (Ovijeet Saha - ID: 232-35-457)'}
@@ -401,7 +401,7 @@ export const BasicScanner: React.FC<BasicScannerProps> = ({
         </div>
       </div>
 
-      {/* URL Submission Card (FR-1.8) */}
+      {/* URL Submission Card */}
       <div className="glass-panel" style={{ padding: '1.5rem', marginBottom: '1.75rem', position: 'relative', overflow: 'hidden' }}>
         {isScanning && <div className="scanning-bar" />}
         
@@ -450,7 +450,7 @@ export const BasicScanner: React.FC<BasicScannerProps> = ({
         {errorMessage && (
           <div style={{ marginTop: '1rem', padding: '0.75rem 1rem', background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.3)', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
             <AlertCircle size={18} color="#ef4444" />
-            <div style={{ fontSize: '0.825rem', color: '#fca5a5' }}>
+            <div style={{ fontSize: '0.825rem', color: 'var(--status-fail)' }}>
               <strong>Scan Rejected: </strong>{errorMessage}
             </div>
           </div>
@@ -483,18 +483,18 @@ export const BasicScanner: React.FC<BasicScannerProps> = ({
       {/* Main Results View */}
       <div style={{ display: 'grid', gridTemplateColumns: 'minmax(320px, 380px) 1fr', gap: '1.5rem', marginBottom: '1.75rem' }}>
         
-        {/* Left Column: Security Score Card & Certificate Info (FR-1.9) */}
+        {/* Left Column: Security Score Card & Certificate Info */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
           
           {/* Score Card */}
           <div className="glass-panel" style={{ padding: '1.75rem', textAlign: 'center' }}>
             <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-              Security Posture Score (FR-1.5)
+              Security Posture Score
             </div>
 
             <div style={{ margin: '1.25rem auto', position: 'relative', width: '160px', height: '160px' }}>
               <svg width="160" height="160" viewBox="0 0 160 160">
-                <circle cx="80" cy="80" r="70" fill="none" stroke="rgba(255, 255, 255, 0.08)" strokeWidth="12" />
+                <circle cx="80" cy="80" r="70" fill="none" stroke="var(--border-subtle)" strokeWidth="12" />
                 <circle 
                   cx="80" 
                   cy="80" 
@@ -521,7 +521,7 @@ export const BasicScanner: React.FC<BasicScannerProps> = ({
               <span style={{ fontSize: '1.25rem', fontWeight: 800, color: getScoreColor(scanResult.score) }}>
                 Grade {scanResult.grade}
               </span>
-              <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#f8fafc' }}>
+              <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-primary)' }}>
                 • {scanResult.gradeLabel}
               </span>
             </div>
@@ -575,21 +575,21 @@ export const BasicScanner: React.FC<BasicScannerProps> = ({
             </div>
           )}
 
-          {/* Role-Specific Action Card (FR-1.11, FR-1.12, FR-1.13) */}
+          {/* Role-Specific Action Card */}
           {currentUser.role === 'customer' && (
             <div 
               className="glass-panel" 
               style={{ 
                 padding: '1.5rem', 
-                background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(15, 23, 42, 0.8))', 
-                border: '1px solid rgba(16, 185, 129, 0.35)' 
+                background: 'var(--bg-surface)', 
+                border: '1px solid var(--border-subtle)' 
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
-                <ShieldCheck size={20} color="#10b981" />
+                <ShieldCheck size={20} color="var(--status-pass)" />
                 <h3 style={{ fontSize: '1rem', fontWeight: 700 }}>Request Full Security Assessment</h3>
               </div>
-              <p style={{ fontSize: '0.785rem', color: '#cbd5e1', lineHeight: 1.5, marginBottom: '1.25rem' }}>
+              <p style={{ fontSize: '0.785rem', color: 'var(--text-secondary)', lineHeight: 1.5, marginBottom: '1.25rem' }}>
                 Convert basic scan results into a full security audit engagement covering OWASP Top 10 vulnerabilities, manual penetration testing, and verification.
               </p>
               <button
@@ -608,22 +608,22 @@ export const BasicScanner: React.FC<BasicScannerProps> = ({
               className="glass-panel" 
               style={{ 
                 padding: '1.5rem', 
-                background: 'linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(15, 23, 42, 0.8))', 
-                border: '1px solid rgba(245, 158, 11, 0.35)' 
+                background: 'var(--bg-surface)', 
+                border: '1px solid var(--border-subtle)' 
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
-                <FileCode size={20} color="#f59e0b" />
+                <FileCode size={20} color="var(--status-warn)" />
                 <h3 style={{ fontSize: '1rem', fontWeight: 700 }}>Developer Remediation Hub</h3>
               </div>
-              <p style={{ fontSize: '0.785rem', color: '#cbd5e1', lineHeight: 1.5, marginBottom: '1.25rem' }}>
+              <p style={{ fontSize: '0.785rem', color: 'var(--text-secondary)', lineHeight: 1.5, marginBottom: '1.25rem' }}>
                 Review detected configuration issues on the right, copy tailored configuration patches (Nginx/Apache/Django), and test with a 1-click re-scan.
               </p>
               <button
                 onClick={() => handleRunScan(scanResult.url)}
                 disabled={isScanning}
                 className="btn btn-primary"
-                style={{ width: '100%', justifyContent: 'center', background: 'linear-gradient(135deg, #f59e0b, #d97706)' }}
+                style={{ width: '100%', justifyContent: 'center' }}
               >
                 <Sparkles size={16} />
                 <span>Verify Fixes (1-Click Re-Scan)</span>
@@ -636,21 +636,21 @@ export const BasicScanner: React.FC<BasicScannerProps> = ({
               className="glass-panel" 
               style={{ 
                 padding: '1.5rem', 
-                background: 'linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(15, 23, 42, 0.8))', 
-                border: '1px solid rgba(139, 92, 246, 0.35)' 
+                background: 'var(--bg-surface)', 
+                border: '1px solid var(--border-subtle)' 
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
-                <CheckCircle2 size={20} color="#8b5cf6" />
+                <CheckCircle2 size={20} color="var(--accent-text)" />
                 <h3 style={{ fontSize: '1rem', fontWeight: 700 }}>Assessor Audit Verification</h3>
               </div>
-              <p style={{ fontSize: '0.785rem', color: '#cbd5e1', lineHeight: 1.5, marginBottom: '1.25rem' }}>
+              <p style={{ fontSize: '0.785rem', color: 'var(--text-secondary)', lineHeight: 1.5, marginBottom: '1.25rem' }}>
                 Baseline telemetry validated against OWASP Top 10 & NIST CSF. All 6 security headers and TLS certificate chain analyzed.
               </p>
               <button
                 onClick={() => alert(`Assessor Sign-Off Recorded!\nAuditor: ${currentUser.name} (${currentUser.role})\nTarget: ${scanResult.hostname}\nScore: ${scanResult.score} (${scanResult.grade})`)}
                 className="btn btn-primary"
-                style={{ width: '100%', justifyContent: 'center', background: 'linear-gradient(135deg, #8b5cf6, #6366f1)' }}
+                style={{ width: '100%', justifyContent: 'center' }}
               >
                 <CheckCircle2 size={16} />
                 <span>Sign Off on Baseline Audit</span>
@@ -663,21 +663,21 @@ export const BasicScanner: React.FC<BasicScannerProps> = ({
               className="glass-panel" 
               style={{ 
                 padding: '1.5rem', 
-                background: 'linear-gradient(135deg, rgba(244, 63, 94, 0.15), rgba(15, 23, 42, 0.8))', 
-                border: '1px solid rgba(244, 63, 94, 0.35)' 
+                background: 'var(--bg-surface)', 
+                border: '1px solid var(--border-subtle)' 
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
-                <Layers size={20} color="#f43f5e" />
+                <Layers size={20} color="var(--status-fail)" />
                 <h3 style={{ fontSize: '1rem', fontWeight: 700 }}>Manager Risk Oversight</h3>
               </div>
-              <p style={{ fontSize: '0.785rem', color: '#cbd5e1', lineHeight: 1.5, marginBottom: '1.25rem' }}>
+              <p style={{ fontSize: '0.785rem', color: 'var(--text-secondary)', lineHeight: 1.5, marginBottom: '1.25rem' }}>
                 Strategic posture metric: {scanResult.score >= 70 ? 'Satisfactory Risk Tolerance' : 'Elevated Risk Level'}. Asset scheduled for quarterly risk review.
               </p>
               <button
                 onClick={() => onRequestFullAssessment(scanResult.url)}
                 className="btn btn-secondary"
-                style={{ width: '100%', justifyContent: 'center', borderColor: 'rgba(244, 63, 94, 0.4)' }}
+                style={{ width: '100%', justifyContent: 'center' }}
               >
                 <span>Authorize Full Penetration Test</span>
                 <ArrowRight size={16} />
@@ -690,15 +690,15 @@ export const BasicScanner: React.FC<BasicScannerProps> = ({
               className="glass-panel" 
               style={{ 
                 padding: '1.5rem', 
-                background: 'linear-gradient(135deg, rgba(6, 182, 212, 0.15), rgba(15, 23, 42, 0.8))', 
-                border: '1px solid rgba(6, 182, 212, 0.35)' 
+                background: 'var(--bg-surface)', 
+                border: '1px solid var(--border-subtle)' 
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
-                <Server size={20} color="#06b6d4" />
+                <Server size={20} color="var(--accent-text)" />
                 <h3 style={{ fontSize: '1rem', fontWeight: 700 }}>Admin Engine Diagnostics</h3>
               </div>
-              <p style={{ fontSize: '0.785rem', color: '#cbd5e1', lineHeight: 1.5, marginBottom: '1.25rem' }}>
+              <p style={{ fontSize: '0.785rem', color: 'var(--text-secondary)', lineHeight: 1.5, marginBottom: '1.25rem' }}>
                 Live DRF API connection: HTTP 200 OK. Probe execution time: ~210ms. RFC 3986 & SSRF filter policies active.
               </p>
               <button
@@ -714,7 +714,7 @@ export const BasicScanner: React.FC<BasicScannerProps> = ({
 
         </div>
 
-        {/* Right Column: Collapsible Security Checks & Remediation Snippets (FR-1.10) */}
+        {/* Right Column: Collapsible Security Checks & Remediation Snippets */}
         <div>
           <div className="glass-panel" style={{ padding: '1.5rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '0.75rem' }}>
@@ -726,7 +726,7 @@ export const BasicScanner: React.FC<BasicScannerProps> = ({
               </div>
 
               {/* Status Filter Tabs */}
-              <div style={{ display: 'flex', gap: '0.35rem', background: 'rgba(15, 23, 42, 0.6)', padding: '0.25rem', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}>
+              <div style={{ display: 'flex', gap: '0.35rem', background: 'var(--bg-elevated)', padding: '0.25rem', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}>
                 {(['ALL', 'FAIL', 'WARN', 'PASS'] as const).map((st) => (
                   <button
                     key={st}
@@ -760,7 +760,7 @@ export const BasicScanner: React.FC<BasicScannerProps> = ({
                     style={{
                       border: '1px solid var(--border-subtle)',
                       borderRadius: '10px',
-                      background: 'rgba(15, 23, 42, 0.4)',
+                      background: 'var(--bg-elevated)',
                       overflow: 'hidden',
                       transition: 'border 0.2s'
                     }}
@@ -775,7 +775,7 @@ export const BasicScanner: React.FC<BasicScannerProps> = ({
                         justifyContent: 'space-between',
                         cursor: 'pointer',
                         gap: '0.75rem',
-                        background: isExpanded ? 'rgba(30, 41, 59, 0.4)' : 'transparent'
+                        background: isExpanded ? 'var(--bg-elevated)' : 'transparent'
                       }}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flex: 1 }}>
@@ -784,7 +784,7 @@ export const BasicScanner: React.FC<BasicScannerProps> = ({
                         {chk.status === 'FAIL' && <XCircle size={18} color="#ef4444" />}
                         
                         <div>
-                          <div style={{ fontWeight: 600, fontSize: '0.9rem', color: '#f8fafc' }}>
+                          <div style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--text-primary)' }}>
                             {chk.title}
                           </div>
                           <div style={{ fontSize: '0.75rem', color: 'var(--text-dim)', marginTop: '0.15rem' }}>
@@ -805,22 +805,22 @@ export const BasicScanner: React.FC<BasicScannerProps> = ({
 
                     {/* Collapsed Content */}
                     {isExpanded && (
-                      <div style={{ padding: '1rem', borderTop: '1px solid var(--border-subtle)', background: 'rgba(9, 13, 22, 0.6)' }}>
+                      <div style={{ padding: '1rem', borderTop: '1px solid var(--border-subtle)', background: 'var(--bg-surface)' }}>
                         <div style={{ marginBottom: '1rem' }}>
                           <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-dim)', textTransform: 'uppercase' }}>
                             Remediation Guidance
                           </span>
-                          <p style={{ fontSize: '0.825rem', color: '#cbd5e1', marginTop: '0.25rem', lineHeight: 1.5 }}>
+                          <p style={{ fontSize: '0.825rem', color: 'var(--text-secondary)', marginTop: '0.25rem', lineHeight: 1.5 }}>
                             {chk.recommendation}
                           </p>
                         </div>
 
-                        {/* Tailored Remediation Code Snippets (FR-1.6) */}
+                        {/* Tailored Remediation Code Snippets */}
                         {chk.remediationSnippet && (
                           <div style={{ marginTop: '0.75rem' }}>
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
                               <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--cyan-primary)', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                                <FileCode size={14} /> Ready-to-Deploy Fix Configurations (FR-1.6)
+                                <FileCode size={14} /> Ready-to-Deploy Fix Configurations
                               </span>
 
                               {/* Tabs for Nginx, Apache, Django */}

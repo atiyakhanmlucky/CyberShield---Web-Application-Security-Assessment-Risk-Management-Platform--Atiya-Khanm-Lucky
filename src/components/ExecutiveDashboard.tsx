@@ -187,7 +187,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({
 
   const getHeatmapColor = (score: number, count: number): string => {
     if (count === 0) {
-      return 'rgba(30, 41, 59, 0.4)';
+      return 'var(--bg-elevated)';
     }
     if (score >= 20) {
       return 'rgba(239, 68, 68, 0.85)'; // Critical
@@ -216,21 +216,21 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({
   });
 
   return (
-    <div style={{ maxWidth: '1440px', margin: '0 auto', padding: '1.5rem', color: '#e2e8f0' }}>
+    <div style={{ maxWidth: '1440px', margin: '0 auto', padding: '1.5rem', color: 'var(--text-primary)' }}>
 
       {/* Header & Controls */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.5rem' }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: 'linear-gradient(135deg, #06b6d4, #0284c7)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <Shield size={20} color="#fff" />
+            <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: '#161b22', border: '1px solid #262e3d', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <Shield size={18} color="#38bdf8" />
             </div>
             <div>
-              <h1 style={{ margin: 0, fontSize: '1.45rem', fontWeight: 800, letterSpacing: '-0.02em', color: '#f8fafc' }}>
+              <h1 style={{ margin: 0, fontSize: '1.45rem', fontWeight: 800, letterSpacing: '-0.02em', color: 'var(--text-primary)' }}>
                 Executive Security Dashboard
               </h1>
               <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                FR-3.1 to FR-3.6 • Aggregated Risk Governance, MTTR Metrics &amp; 5x5 Threat Matrix
+                Aggregated Risk Governance, MTTR Metrics &amp; 5x5 Threat Matrix
               </p>
             </div>
           </div>
@@ -249,7 +249,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({
           {unreadNotifications > 0 && (
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(239, 68, 68, 0.15)', border: '1px solid rgba(239, 68, 68, 0.4)', padding: '0.35rem 0.75rem', borderRadius: '8px' }}>
               <AlertTriangle size={14} color="#ef4444" />
-              <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#fca5a5' }}>
+              <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--status-fail)' }}>
                 {unreadNotifications} Inbound Alert{unreadNotifications > 1 ? 's' : ''}
               </span>
             </div>
@@ -258,7 +258,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({
       </div>
 
       {error && (
-        <div style={{ background: 'rgba(239, 68, 68, 0.15)', border: '1px solid #ef4444', borderRadius: '10px', padding: '1rem', marginBottom: '1.5rem', color: '#fca5a5' }}>
+        <div style={{ background: 'rgba(239, 68, 68, 0.15)', border: '1px solid #ef4444', borderRadius: '10px', padding: '1rem', marginBottom: '1.5rem', color: 'var(--status-fail)' }}>
           {error}
         </div>
       )}
@@ -271,7 +271,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({
 
       {!loading && execData && (
         <>
-          {/* FR-3.1: Executive Top KPI Cards */}
+          {/* Executive Top KPI Cards */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
 
             {/* Overall Security Score */}
@@ -305,7 +305,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({
                   <div style={{ fontSize: '0.72rem', color: 'var(--text-dim)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 700 }}>
                     Active Vulnerabilities
                   </div>
-                  <div style={{ fontSize: '2.1rem', fontWeight: 900, color: '#f8fafc', marginTop: '0.4rem' }}>
+                  <div style={{ fontSize: '2.1rem', fontWeight: 900, color: 'var(--text-primary)', marginTop: '0.4rem' }}>
                     {execData.findings_summary.active}
                   </div>
                 </div>
@@ -326,7 +326,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({
               </div>
             </div>
 
-            {/* FR-3.2: Resolution Time (MTTR) */}
+            {/* Resolution Time (MTTR) */}
             <div className="card" style={{ padding: '1.25rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                 <div>
@@ -334,7 +334,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({
                     Mean Time To Remediate (MTTR)
                   </div>
                   <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.4rem', marginTop: '0.4rem' }}>
-                    <span style={{ fontSize: '2.1rem', fontWeight: 900, color: '#06b6d4' }}>
+                    <span style={{ fontSize: '2.1rem', fontWeight: 900, color: 'var(--accent-text)' }}>
                       {execData.mttr_metrics.overall_hours}h
                     </span>
                     <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
@@ -375,15 +375,15 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({
 
           </div>
 
-          {/* Grid: FR-3.3 5x5 Heatmap & FR-3.6 Inbound Notifications */}
+          {/* Grid: 5x5 Heatmap & Inbound Notifications */}
           <div style={{ display: 'grid', gridTemplateColumns: 'minmax(340px, 1.4fr) minmax(300px, 1fr)', gap: '1.25rem', marginBottom: '1.5rem' }}>
 
-            {/* FR-3.3: Risk Heatmap Matrix */}
+            {/* Risk Heatmap Matrix */}
             <div className="card" style={{ padding: '1.25rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '0.98rem', fontWeight: 700, color: '#f8fafc' }}>
-                    5x5 Risk Heatmap Matrix (FR-3.3)
+                  <h3 style={{ margin: 0, fontSize: '0.98rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                    5x5 Risk Heatmap Matrix
                   </h3>
                   <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-muted)' }}>
                     Likelihood (Rows) x Impact (Cols) • Click cell to filter findings
@@ -432,17 +432,17 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({
                                 borderRadius: '8px',
                                 cursor: 'pointer',
                                 transition: 'transform 0.15s, box-shadow 0.15s',
-                                border: isSelected ? '2px solid #ffffff' : '1px solid rgba(255,255,255,0.06)',
-                                transform: isSelected ? 'scale(1.04)' : 'none',
-                                boxShadow: isSelected ? '0 0 14px rgba(255,255,255,0.3)' : 'none',
+                                border: isSelected ? '2px solid var(--accent-primary)' : '1px solid var(--border-subtle)',
+                                transform: isSelected ? 'scale(1.03)' : 'none',
+                                boxShadow: 'none',
                                 position: 'relative'
                               }}
                               title={`Likelihood: ${cell.likelihood}, Impact: ${cell.impact} (Risk Score: ${cell.risk_score}) - ${cell.count} finding(s)`}
                             >
-                              <div style={{ fontSize: '0.95rem', fontWeight: 800, color: '#ffffff' }}>
+                              <div style={{ fontSize: '0.95rem', fontWeight: 800, color: cell.count > 0 ? '#ffffff' : 'var(--text-primary)' }}>
                                 {cell.count}
                               </div>
-                              <div style={{ fontSize: '0.58rem', color: 'rgba(255,255,255,0.85)', letterSpacing: '0.02em' }}>
+                              <div style={{ fontSize: '0.58rem', color: cell.count > 0 ? 'rgba(255,255,255,0.9)' : 'var(--text-dim)', letterSpacing: '0.02em' }}>
                                 Score {cell.risk_score}
                               </div>
                             </td>
@@ -472,12 +472,12 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({
               </div>
             </div>
 
-            {/* FR-3.6: Inbound Notifications & Alert Feed */}
+            {/* Inbound Notifications & Alert Feed */}
             <div className="card" style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <h3 style={{ margin: 0, fontSize: '0.98rem', fontWeight: 700, color: '#f8fafc' }}>
-                    Inbound Alerts (FR-3.6)
+                  <h3 style={{ margin: 0, fontSize: '0.98rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                    Inbound Alerts
                   </h3>
                   {unreadNotifications > 0 && (
                     <span className="badge badge-critical" style={{ fontSize: '0.62rem' }}>
@@ -537,12 +537,12 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({
 
           </div>
 
-          {/* FR-3.4: Asset Security Comparison Table */}
+          {/* Asset Security Comparison Table */}
           <div className="card" style={{ padding: '1.25rem', marginBottom: '1.5rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
               <div>
-                <h3 style={{ margin: 0, fontSize: '0.98rem', fontWeight: 700, color: '#f8fafc' }}>
-                  Asset Security Comparison (FR-3.4)
+                <h3 style={{ margin: 0, fontSize: '0.98rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                  Asset Security Comparison
                 </h3>
                 <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-muted)' }}>
                   Compare security scores, grades, and vulnerability densities across organization domains
@@ -571,20 +571,20 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({
                   {assets.map(asset => (
                     <tr
                       key={asset.id}
-                      style={{ borderBottom: '1px solid rgba(255,255,255,0.03)', transition: 'background 0.15s' }}
+                      style={{ borderBottom: '1px solid var(--border-subtle)', transition: 'background 0.15s' }}
                     >
                       <td style={{ padding: '0.75rem' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                           <Globe size={15} color="#06b6d4" />
                           <div>
-                            <div style={{ fontWeight: 600, color: '#f1f5f9' }}>{asset.hostname}</div>
+                            <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{asset.hostname}</div>
                             <div style={{ fontSize: '0.68rem', color: 'var(--text-dim)' }}>{asset.url}</div>
                           </div>
                         </div>
                       </td>
                       <td style={{ padding: '0.75rem' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                          <div style={{ width: '60px', height: '6px', background: '#334155', borderRadius: '3px', overflow: 'hidden' }}>
+                          <div style={{ width: '60px', height: '6px', background: 'var(--border-subtle)', borderRadius: '3px', overflow: 'hidden' }}>
                             <div style={{ width: `${asset.score}%`, height: '100%', background: asset.score >= 80 ? '#10b981' : (asset.score >= 60 ? '#f59e0b' : '#ef4444') }} />
                           </div>
                           <span style={{ fontWeight: 700, fontSize: '0.85rem' }}>{asset.score}</span>
@@ -636,12 +636,12 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({
             </div>
           </div>
 
-          {/* FR-3.5: System Activity Audit Trail */}
+          {/* System Activity Audit Trail */}
           <div className="card" style={{ padding: '1.25rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.75rem' }}>
               <div>
-                <h3 style={{ margin: 0, fontSize: '0.98rem', fontWeight: 700, color: '#f8fafc' }}>
-                  System Activity Audit Trail (FR-3.5)
+                <h3 style={{ margin: 0, fontSize: '0.98rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                  System Activity Audit Trail
                 </h3>
                 <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-muted)' }}>
                   Search and inspect tamper-evident audit records across scans, assessments &amp; users
@@ -658,10 +658,10 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({
                   style={{
                     width: '100%',
                     padding: '0.4rem 0.6rem 0.4rem 2rem',
-                    background: 'rgba(15,23,42,0.8)',
+                    background: 'var(--bg-elevated)',
                     border: '1px solid var(--border-subtle)',
                     borderRadius: '8px',
-                    color: '#f8fafc',
+                    color: 'var(--text-primary)',
                     fontSize: '0.75rem',
                     boxSizing: 'border-box'
                   }}
@@ -683,12 +683,12 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({
                 </thead>
                 <tbody>
                   {filteredLogs.slice(0, 20).map(log => (
-                    <tr key={log.id} style={{ borderBottom: '1px solid rgba(255,255,255,0.03)' }}>
+                    <tr key={log.id} style={{ borderBottom: '1px solid var(--border-subtle)' }}>
                       <td style={{ padding: '0.55rem 0.75rem', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
                         {new Date(log.timestamp).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' })}
                       </td>
                       <td style={{ padding: '0.55rem 0.75rem', whiteSpace: 'nowrap' }}>
-                        <span style={{ fontWeight: 600, color: '#f1f5f9' }}>{log.user_name}</span>
+                        <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{log.user_name}</span>
                         <span style={{ marginLeft: '0.4rem', fontSize: '0.62rem', color: 'var(--text-dim)' }}>({log.role})</span>
                       </td>
                       <td style={{ padding: '0.55rem 0.75rem' }}>

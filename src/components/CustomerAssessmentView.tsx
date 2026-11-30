@@ -97,11 +97,11 @@ const CustomerAssessmentView: React.FC<CustomerAssessmentViewProps> = ({ custome
   };
 
   const inputStyle: React.CSSProperties = {
-    width: '100%', background: '#111827', border: '1px solid #374151',
-    color: '#e5e7eb', borderRadius: '6px', padding: '8px 12px',
+    width: '100%', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)',
+    color: 'var(--text-primary)', borderRadius: '6px', padding: '8px 12px',
     fontSize: '14px', boxSizing: 'border-box',
   };
-  const labelStyle: React.CSSProperties = { fontSize: '12px', color: '#9ca3af', display: 'block', marginBottom: '4px' };
+  const labelStyle: React.CSSProperties = { fontSize: '12px', color: 'var(--text-secondary)', display: 'block', marginBottom: '4px' };
 
   const stats = {
     total: requests.length,
@@ -111,13 +111,13 @@ const CustomerAssessmentView: React.FC<CustomerAssessmentViewProps> = ({ custome
   };
 
   return (
-    <div style={{ padding: '24px', color: '#e5e7eb', maxWidth: '1100px', margin: '0 auto' }}>
+    <div style={{ padding: '24px', color: 'var(--text-primary)', maxWidth: '1100px', margin: '0 auto' }}>
 
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
         <FileText size={22} color="#8b5cf6" />
-        <h2 style={{ margin: 0, fontSize: '20px', fontWeight: 700, color: '#f9fafb' }}>My Assessment Requests</h2>
-        <span style={{ fontSize: '11px', color: '#6b7280', marginLeft: 'auto' }}>FR-1.13 | Customer Portal</span>
+        <h2 style={{ margin: 0, fontSize: '20px', fontWeight: 700, color: 'var(--text-primary)' }}>My Assessment Requests</h2>
+        
       </div>
       <p style={{ margin: '0 0 20px', fontSize: '13px', color: '#6b7280' }}>
         Submit and track full security assessment requests. Your security team will review and schedule testing.
@@ -131,24 +131,24 @@ const CustomerAssessmentView: React.FC<CustomerAssessmentViewProps> = ({ custome
           { label: 'In Progress', val: stats.inProgress, color: '#f97316', icon: <TrendingUp size={16} /> },
           { label: 'Completed', val: stats.completed, color: '#22c55e', icon: <CheckCircle size={16} /> },
         ].map(s => (
-          <div key={s.label} style={{ background: '#1f2937', borderRadius: '8px', padding: '14px', borderTop: `3px solid ${s.color}` }}>
+          <div key={s.label} style={{ background: 'var(--bg-surface)', borderRadius: '8px', padding: '14px', borderTop: `3px solid ${s.color}` }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: s.color, marginBottom: '6px' }}>
               {s.icon}
-              <span style={{ fontSize: '11px', color: '#9ca3af' }}>{s.label}</span>
+              <span style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>{s.label}</span>
             </div>
-            <div style={{ fontSize: '26px', fontWeight: 700, color: '#f9fafb' }}>{s.val}</div>
+            <div style={{ fontSize: '26px', fontWeight: 700, color: 'var(--text-primary)' }}>{s.val}</div>
           </div>
         ))}
       </div>
 
       {/* Alerts */}
       {successMsg && (
-        <div style={{ background: '#14532d', border: '1px solid #22c55e', borderRadius: '8px', padding: '12px', marginBottom: '16px', color: '#86efac', fontSize: '14px' }}>
+        <div style={{ background: 'var(--status-pass-soft)', border: '1px solid #22c55e', borderRadius: '8px', padding: '12px', marginBottom: '16px', color: 'var(--status-pass)', fontSize: '14px' }}>
           <CheckCircle size={14} style={{ marginRight: '8px', display: 'inline' }} />{successMsg}
         </div>
       )}
       {error && (
-        <div style={{ background: '#7f1d1d', border: '1px solid #ef4444', borderRadius: '8px', padding: '12px', marginBottom: '16px', color: '#fca5a5', fontSize: '14px' }}>
+        <div style={{ background: 'var(--status-fail-soft)', border: '1px solid #ef4444', borderRadius: '8px', padding: '12px', marginBottom: '16px', color: 'var(--status-fail)', fontSize: '14px' }}>
           <AlertTriangle size={14} style={{ marginRight: '8px', display: 'inline' }} />{error}
         </div>
       )}
@@ -162,8 +162,8 @@ const CustomerAssessmentView: React.FC<CustomerAssessmentViewProps> = ({ custome
 
       {/* Request Form */}
       {showForm && (
-        <form onSubmit={handleSubmit} style={{ background: '#1f2937', borderRadius: '8px', padding: '20px', marginBottom: '24px', border: '1px solid rgba(124,58,237,0.3)' }}>
-          <h3 style={{ margin: '0 0 16px', fontSize: '16px', color: '#f9fafb', fontWeight: 600 }}>
+        <form onSubmit={handleSubmit} style={{ background: 'var(--bg-surface)', borderRadius: '8px', padding: '20px', marginBottom: '24px', border: '1px solid rgba(124,58,237,0.3)' }}>
+          <h3 style={{ margin: '0 0 16px', fontSize: '16px', color: 'var(--text-primary)', fontWeight: 600 }}>
             New Full Assessment Request
           </h3>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px', marginBottom: '14px' }}>
@@ -213,20 +213,20 @@ const CustomerAssessmentView: React.FC<CustomerAssessmentViewProps> = ({ custome
       )}
 
       {/* Request List */}
-      {loading && <div style={{ color: '#9ca3af', textAlign: 'center', padding: '24px' }}>Loading your requests...</div>}
+      {loading && <div style={{ color: 'var(--text-secondary)', textAlign: 'center', padding: '24px' }}>Loading your requests...</div>}
 
       {!loading && requests.length > 0 && (
         <div>
-          <h3 style={{ fontSize: '15px', fontWeight: 600, color: '#f9fafb', margin: '0 0 12px' }}>All Assessment Requests</h3>
+          <h3 style={{ fontSize: '15px', fontWeight: 600, color: 'var(--text-primary)', margin: '0 0 12px' }}>All Assessment Requests</h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             {requests.map(r => (
-              <div key={r.id} style={{ background: '#1f2937', borderRadius: '8px', padding: '16px', borderLeft: `4px solid ${statusColors[r.status] || '#6b7280'}` }}>
+              <div key={r.id} style={{ background: 'var(--bg-surface)', borderRadius: '8px', padding: '16px', borderLeft: `4px solid ${statusColors[r.status] || '#6b7280'}` }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '8px' }}>
                   <div>
-                    <div style={{ fontSize: '15px', fontWeight: 600, color: '#f9fafb', marginBottom: '4px' }}>{r.organization}</div>
+                    <div style={{ fontSize: '15px', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '4px' }}>{r.organization}</div>
                     <div style={{ fontSize: '12px', color: '#6b7280', fontFamily: 'monospace', marginBottom: '4px' }}>{r.target_url}</div>
                     <div style={{ fontSize: '12px', color: '#4b5563' }}>{r.compliance_target}</div>
-                    {r.scope_notes && <div style={{ fontSize: '12px', color: '#9ca3af', marginTop: '6px', fontStyle: 'italic' }}>{r.scope_notes.slice(0, 120)}{r.scope_notes.length > 120 ? '...' : ''}</div>}
+                    {r.scope_notes && <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: '6px', fontStyle: 'italic' }}>{r.scope_notes.slice(0, 120)}{r.scope_notes.length > 120 ? '...' : ''}</div>}
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '6px' }}>
                     <span style={{ fontSize: '12px', fontWeight: 600, padding: '3px 10px', borderRadius: '12px', background: (statusColors[r.status] || '#6b7280') + '22', color: statusColors[r.status] || '#6b7280' }}>

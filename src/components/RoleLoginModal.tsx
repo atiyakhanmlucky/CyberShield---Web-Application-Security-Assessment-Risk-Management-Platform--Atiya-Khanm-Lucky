@@ -62,7 +62,7 @@ export const RoleLoginModal: React.FC<RoleLoginModalProps> = ({
     admin: {
       title: 'Security Administrator',
       icon: Server,
-      color: '#06b6d4',
+      color: 'var(--accent-text)',
       bgColor: 'rgba(6, 182, 212, 0.12)',
       badgeClass: 'badge-info',
       responsibilities: 'Complete system governance, RBAC role management, tamper-evident audit logs & platform health.',
@@ -201,19 +201,19 @@ export const RoleLoginModal: React.FC<RoleLoginModalProps> = ({
             <div style={{ 
               width: '42px', 
               height: '42px', 
-              borderRadius: '12px', 
-              background: 'linear-gradient(135deg, #06b6d4, #0284c7)', 
+              borderRadius: '8px', 
+              background: 'var(--bg-elevated)', 
+              border: '1px solid var(--border-subtle)',
               display: 'flex', 
               alignItems: 'center', 
-              justifyContent: 'center',
-              boxShadow: '0 0 15px rgba(6, 182, 212, 0.4)'
+              justifyContent: 'center'
             }}>
-              <KeyRound size={22} color="#ffffff" />
+              <KeyRound size={20} color="var(--accent-text)" />
             </div>
             <div>
               <h2 style={{ fontSize: '1.3rem', fontWeight: 800 }}>Role-Based Access Control (RBAC) Login</h2>
               <p style={{ fontSize: '0.775rem', color: 'var(--text-muted)' }}>
-                FR-1.1 User Login & FR-1.2 Role-Based Permissions Authentication
+                User Login & Role-Based Permissions Authentication
               </p>
             </div>
           </div>
@@ -265,7 +265,7 @@ export const RoleLoginModal: React.FC<RoleLoginModalProps> = ({
             borderRadius: '8px', 
             background: 'rgba(239, 68, 68, 0.15)', 
             border: '1px solid rgba(239, 68, 68, 0.3)', 
-            color: '#fca5a5', 
+            color: 'var(--status-fail)', 
             fontSize: '0.8rem',
             display: 'flex',
             alignItems: 'center',
@@ -328,7 +328,7 @@ export const RoleLoginModal: React.FC<RoleLoginModalProps> = ({
 
                       <div style={{ flex: 1 }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
-                          <span style={{ fontWeight: 700, fontSize: '0.95rem', color: '#f8fafc' }}>
+                          <span style={{ fontWeight: 700, fontSize: '0.95rem', color: 'var(--text-primary)' }}>
                             {user.name}
                           </span>
                           <span className={`badge ${meta.badgeClass}`} style={{ fontSize: '0.675rem' }}>
@@ -350,7 +350,7 @@ export const RoleLoginModal: React.FC<RoleLoginModalProps> = ({
                           {user.email} • {user.organization}
                         </div>
 
-                        <p style={{ fontSize: '0.785rem', color: '#cbd5e1', marginTop: '0.35rem', lineHeight: 1.4 }}>
+                        <p style={{ fontSize: '0.785rem', color: 'var(--text-secondary)', marginTop: '0.35rem', lineHeight: 1.4 }}>
                           {meta.responsibilities}
                         </p>
 
@@ -363,9 +363,9 @@ export const RoleLoginModal: React.FC<RoleLoginModalProps> = ({
                                 fontSize: '0.68rem', 
                                 padding: '0.15rem 0.5rem', 
                                 borderRadius: '4px', 
-                                background: 'rgba(30, 41, 59, 0.8)', 
-                                color: '#94a3b8',
-                                border: '1px solid rgba(255, 255, 255, 0.05)'
+                                background: 'var(--bg-surface)', 
+                                color: 'var(--text-secondary)',
+                                border: '1px solid var(--border-subtle)'
                               }}
                             >
                               {feat}
@@ -407,7 +407,7 @@ export const RoleLoginModal: React.FC<RoleLoginModalProps> = ({
             </p>
 
             {/* Quick Fill Helpers */}
-            <div style={{ marginBottom: '1.25rem', background: 'rgba(15, 23, 42, 0.6)', padding: '0.85rem', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}>
+            <div style={{ marginBottom: '1.25rem', background: 'var(--bg-elevated)', padding: '0.85rem', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}>
               <div style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--text-dim)', marginBottom: '0.5rem' }}>
                 QUICK-FILL TEST ACCOUNTS:
               </div>

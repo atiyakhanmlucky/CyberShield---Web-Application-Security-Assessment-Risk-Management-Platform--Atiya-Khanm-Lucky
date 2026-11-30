@@ -31,7 +31,7 @@ export const AssessmentKanbanPipeline: React.FC = () => {
   const [kanbanData, setKanbanData] = useState<KanbanData | null>(null);
   const [reviewingInquiry, setReviewingInquiry] = useState<InquiryItem | null>(null);
 
-  // Approval Form State (FR-3.10)
+  // Approval Form State
   const [assessorName, setAssessorName] = useState<string>('Security Assessor');
   const [scheduledStart, setScheduledStart] = useState<string>('');
   const [scheduledEnd, setScheduledEnd] = useState<string>('');
@@ -127,21 +127,21 @@ export const AssessmentKanbanPipeline: React.FC = () => {
   };
 
   return (
-    <div style={{ maxWidth: '1440px', margin: '0 auto', padding: '1.5rem', color: '#e2e8f0' }}>
+    <div style={{ maxWidth: '1440px', margin: '0 auto', padding: '1.5rem', color: 'var(--text-primary)' }}>
 
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.5rem' }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: 'linear-gradient(135deg, #8b5cf6, #6d28d9)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <Kanban size={20} color="#fff" />
+            <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: '#161b22', border: '1px solid #262e3d', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <Kanban size={18} color="#38bdf8" />
             </div>
             <div>
-              <h1 style={{ margin: 0, fontSize: '1.45rem', fontWeight: 800, letterSpacing: '-0.02em', color: '#f8fafc' }}>
+              <h1 style={{ margin: 0, fontSize: '1.45rem', fontWeight: 800, letterSpacing: '-0.02em', color: 'var(--text-primary)' }}>
                 Customer Inquiry Kanban Pipeline
               </h1>
               <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                FR-3.9 &amp; FR-3.10 • Track Inbound Assessment Inquiries &amp; Schedule Kickoff Testing
+                Track Inbound Assessment Inquiries &amp; Schedule Kickoff Testing
               </p>
             </div>
           </div>
@@ -158,13 +158,13 @@ export const AssessmentKanbanPipeline: React.FC = () => {
       </div>
 
       {successToast && (
-        <div style={{ background: 'rgba(16,185,129,0.15)', border: '1px solid #10b981', color: '#6ee7b7', padding: '0.75rem 1rem', borderRadius: '8px', marginBottom: '1.25rem', fontSize: '0.8rem', fontWeight: 600 }}>
+        <div style={{ background: 'rgba(16,185,129,0.15)', border: '1px solid #10b981', color: 'var(--status-pass)', padding: '0.75rem 1rem', borderRadius: '8px', marginBottom: '1.25rem', fontSize: '0.8rem', fontWeight: 600 }}>
           {successToast}
         </div>
       )}
 
       {error && (
-        <div style={{ background: 'rgba(239, 68, 68, 0.15)', border: '1px solid #ef4444', borderRadius: '10px', padding: '1rem', marginBottom: '1.5rem', color: '#fca5a5' }}>
+        <div style={{ background: 'rgba(239, 68, 68, 0.15)', border: '1px solid #ef4444', borderRadius: '10px', padding: '1rem', marginBottom: '1.5rem', color: 'var(--status-fail)' }}>
           {error}
         </div>
       )}
@@ -186,7 +186,7 @@ export const AssessmentKanbanPipeline: React.FC = () => {
               <div
                 key={stage}
                 style={{
-                  background: 'rgba(15,23,42,0.7)',
+                  background: 'var(--bg-elevated)',
                   border: '1px solid var(--border-subtle)',
                   borderRadius: '12px',
                   padding: '1rem',
@@ -200,11 +200,11 @@ export const AssessmentKanbanPipeline: React.FC = () => {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBottom: '0.5rem', borderBottom: `2px solid ${color}` }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
                     <Icon size={16} color={color} />
-                    <span style={{ fontWeight: 700, fontSize: '0.85rem', color: '#f8fafc' }}>
+                    <span style={{ fontWeight: 700, fontSize: '0.85rem', color: 'var(--text-primary)' }}>
                       {stage}
                     </span>
                   </div>
-                  <span style={{ fontSize: '0.72rem', fontWeight: 700, background: 'rgba(255,255,255,0.08)', padding: '0.15rem 0.5rem', borderRadius: '10px' }}>
+                  <span style={{ fontSize: '0.72rem', fontWeight: 700, background: 'var(--border-subtle)', padding: '0.15rem 0.5rem', borderRadius: '10px' }}>
                     {items.length}
                   </span>
                 </div>
@@ -212,7 +212,7 @@ export const AssessmentKanbanPipeline: React.FC = () => {
                 {/* Cards List */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                   {items.length === 0 ? (
-                    <div style={{ padding: '2rem 1rem', textAlign: 'center', color: 'var(--text-dim)', fontSize: '0.75rem', border: '1px dashed rgba(255,255,255,0.08)', borderRadius: '8px' }}>
+                    <div style={{ padding: '2rem 1rem', textAlign: 'center', color: 'var(--text-dim)', fontSize: '0.75rem', border: '1px dashed var(--border-subtle)', borderRadius: '8px' }}>
                       No inquiries in this stage.
                     </div>
                   ) : (
@@ -226,11 +226,11 @@ export const AssessmentKanbanPipeline: React.FC = () => {
                           flexDirection: 'column',
                           gap: '0.5rem',
                           borderLeft: `3px solid ${color}`,
-                          background: 'rgba(30,41,59,0.5)'
+                          background: 'var(--bg-surface)'
                         }}
                       >
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.4rem' }}>
-                          <span style={{ fontWeight: 700, fontSize: '0.85rem', color: '#f8fafc' }}>
+                          <span style={{ fontWeight: 700, fontSize: '0.85rem', color: 'var(--text-primary)' }}>
                             {item.organization}
                           </span>
                           <span className={`badge ${item.priority === 'Emergency' ? 'badge-critical' : (item.priority === 'Urgent' ? 'badge-high' : 'badge-info')}`} style={{ fontSize: '0.58rem' }}>
@@ -250,7 +250,7 @@ export const AssessmentKanbanPipeline: React.FC = () => {
                           <span>{item.contact_name} ({item.contact_email})</span>
                         </div>
 
-                        <div style={{ fontSize: '0.65rem', color: 'var(--text-dim)', background: 'rgba(15,23,42,0.4)', padding: '0.35rem 0.5rem', borderRadius: '6px' }}>
+                        <div style={{ fontSize: '0.65rem', color: 'var(--text-dim)', background: 'var(--bg-elevated)', padding: '0.35rem 0.5rem', borderRadius: '6px' }}>
                           Standard: <strong>{item.compliance_target}</strong>
                         </div>
 
@@ -262,7 +262,7 @@ export const AssessmentKanbanPipeline: React.FC = () => {
                         )}
 
                         {/* Stage Controls */}
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '0.3rem', paddingTop: '0.4rem', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '0.3rem', paddingTop: '0.4rem', borderTop: '1px solid var(--border-subtle)' }}>
                           {stage === 'Pending Review' ? (
                             <button
                               onClick={() => {
@@ -318,7 +318,7 @@ export const AssessmentKanbanPipeline: React.FC = () => {
         </div>
       )}
 
-      {/* FR-3.10: Customer Inquiry Review & Approval Modal */}
+      {/* Customer Inquiry Review & Approval Modal */}
       {reviewingInquiry && (
         <div style={{
           position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.75)',
@@ -333,8 +333,8 @@ export const AssessmentKanbanPipeline: React.FC = () => {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <CheckCircle2 size={20} color="#3b82f6" />
-                <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800, color: '#f8fafc' }}>
-                  Review &amp; Approve Inquiry (FR-3.10)
+                <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-primary)' }}>
+                  Review &amp; Approve Inquiry
                 </h3>
               </div>
               <button
@@ -345,10 +345,10 @@ export const AssessmentKanbanPipeline: React.FC = () => {
               </button>
             </div>
 
-            <div style={{ background: 'rgba(15,23,42,0.6)', padding: '0.85rem', borderRadius: '8px', marginBottom: '1rem', fontSize: '0.75rem' }}>
+            <div style={{ background: 'var(--bg-elevated)', padding: '0.85rem', borderRadius: '8px', marginBottom: '1rem', fontSize: '0.75rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.35rem' }}>
                 <span style={{ color: 'var(--text-dim)' }}>Organization:</span>
-                <strong style={{ color: '#f1f5f9' }}>{reviewingInquiry.organization}</strong>
+                <strong style={{ color: 'var(--text-primary)' }}>{reviewingInquiry.organization}</strong>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.35rem' }}>
                 <span style={{ color: 'var(--text-dim)' }}>Target URL:</span>
@@ -363,7 +363,7 @@ export const AssessmentKanbanPipeline: React.FC = () => {
                 <span>{reviewingInquiry.compliance_target}</span>
               </div>
               {reviewingInquiry.scope_notes && (
-                <div style={{ marginTop: '0.5rem', paddingTop: '0.5rem', borderTop: '1px solid rgba(255,255,255,0.06)', color: 'var(--text-muted)' }}>
+                <div style={{ marginTop: '0.5rem', paddingTop: '0.5rem', borderTop: '1px solid var(--border-subtle)', color: 'var(--text-muted)' }}>
                   Notes: {reviewingInquiry.scope_notes}
                 </div>
               )}
@@ -381,9 +381,9 @@ export const AssessmentKanbanPipeline: React.FC = () => {
                     onChange={e => setAssessorName(e.target.value)}
                     required
                     style={{
-                      width: '100%', padding: '0.5rem 0.75rem', background: '#0f172a',
+                      width: '100%', padding: '0.5rem 0.75rem', background: 'var(--bg-elevated)',
                       border: '1px solid var(--border-subtle)', borderRadius: '8px',
-                      color: '#f8fafc', fontSize: '0.8rem', boxSizing: 'border-box'
+                      color: 'var(--text-primary)', fontSize: '0.8rem', boxSizing: 'border-box'
                     }}
                   />
                 </div>
@@ -399,9 +399,9 @@ export const AssessmentKanbanPipeline: React.FC = () => {
                       onChange={e => setScheduledStart(e.target.value)}
                       required
                       style={{
-                        width: '100%', padding: '0.5rem 0.75rem', background: '#0f172a',
+                        width: '100%', padding: '0.5rem 0.75rem', background: 'var(--bg-elevated)',
                         border: '1px solid var(--border-subtle)', borderRadius: '8px',
-                        color: '#f8fafc', fontSize: '0.8rem', boxSizing: 'border-box'
+                        color: 'var(--text-primary)', fontSize: '0.8rem', boxSizing: 'border-box'
                       }}
                     />
                   </div>
@@ -416,9 +416,9 @@ export const AssessmentKanbanPipeline: React.FC = () => {
                       onChange={e => setScheduledEnd(e.target.value)}
                       required
                       style={{
-                        width: '100%', padding: '0.5rem 0.75rem', background: '#0f172a',
+                        width: '100%', padding: '0.5rem 0.75rem', background: 'var(--bg-elevated)',
                         border: '1px solid var(--border-subtle)', borderRadius: '8px',
-                        color: '#f8fafc', fontSize: '0.8rem', boxSizing: 'border-box'
+                        color: 'var(--text-primary)', fontSize: '0.8rem', boxSizing: 'border-box'
                       }}
                     />
                   </div>
@@ -434,9 +434,9 @@ export const AssessmentKanbanPipeline: React.FC = () => {
                     onChange={e => setKickoffNotes(e.target.value)}
                     placeholder="Enter special testing constraints, auth credentials, or authorized windows..."
                     style={{
-                      width: '100%', padding: '0.5rem 0.75rem', background: '#0f172a',
+                      width: '100%', padding: '0.5rem 0.75rem', background: 'var(--bg-elevated)',
                       border: '1px solid var(--border-subtle)', borderRadius: '8px',
-                      color: '#f8fafc', fontSize: '0.8rem', boxSizing: 'border-box'
+                      color: 'var(--text-primary)', fontSize: '0.8rem', boxSizing: 'border-box'
                     }}
                   />
                 </div>
@@ -454,7 +454,6 @@ export const AssessmentKanbanPipeline: React.FC = () => {
                   type="submit"
                   disabled={isSubmittingApproval}
                   className="btn btn-primary btn-sm"
-                  style={{ background: 'linear-gradient(135deg, #3b82f6, #2563eb)' }}
                 >
                   {isSubmittingApproval ? 'Provisioning Assessment...' : 'Approve & Provision Pentest'}
                 </button>

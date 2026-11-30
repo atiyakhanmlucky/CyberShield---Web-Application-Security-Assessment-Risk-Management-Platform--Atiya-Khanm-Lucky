@@ -23,10 +23,10 @@ interface ConsoleData {
 
 const verdictStyle = (v: string): React.CSSProperties => {
   const map: Record<string, { bg: string; color: string }> = {
-    Pass:            { bg: '#14532d', color: '#86efac' },
-    Fail:            { bg: '#7f1d1d', color: '#fca5a5' },
+    Pass:            { bg: 'var(--status-pass-soft)', color: 'var(--status-pass)' },
+    Fail:            { bg: 'var(--status-fail-soft)', color: 'var(--status-fail)' },
     'Not Applicable':{ bg: '#1e3a5f', color: '#93c5fd' },
-    Pending:         { bg: '#1f2937', color: '#9ca3af' },
+    Pending:         { bg: '#1f2937', color: 'var(--text-secondary)' },
   };
   return { background: (map[v] || map.Pending).bg, color: (map[v] || map.Pending).color, fontSize: '11px', fontWeight: 600, padding: '2px 10px', borderRadius: '12px', display: 'inline-block' };
 };
@@ -82,26 +82,26 @@ const ChecklistAuditConsole: React.FC<{ assessmentId: string }> = ({ assessmentI
   if (!assessmentId) return <div style={{ color: '#6b7280', padding: '24px', textAlign: 'center' }}>Select an assessment to open the checklist console.</div>;
 
   return (
-    <div style={{ padding: '24px', color: '#e5e7eb' }}>
+    <div style={{ padding: '24px', color: 'var(--text-primary)' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '20px' }}>
         <ClipboardList size={22} color="#f97316" />
-        <h2 style={{ margin: 0, fontSize: '20px', fontWeight: 700, color: '#f9fafb' }}>Interactive Audit Checklist Console</h2>
-        <span style={{ fontSize: '11px', color: '#6b7280', marginLeft: 'auto' }}>FR-2.7 | Ovijeet Saha</span>
+        <h2 style={{ margin: 0, fontSize: '20px', fontWeight: 700, color: 'var(--text-primary)' }}>Interactive Audit Checklist Console</h2>
+        
       </div>
 
-      {error && <div style={{ background: '#7f1d1d', border: '1px solid #ef4444', borderRadius: '8px', padding: '12px', marginBottom: '16px', color: '#fca5a5' }}>{error}</div>}
-      {loading && <div style={{ color: '#9ca3af' }}>Loading checklist...</div>}
+      {error && <div style={{ background: 'var(--status-fail-soft)', border: '1px solid #ef4444', borderRadius: '8px', padding: '12px', marginBottom: '16px', color: 'var(--status-fail)' }}>{error}</div>}
+      {loading && <div style={{ color: 'var(--text-secondary)' }}>Loading checklist...</div>}
 
       {data && (
         <>
           {/* Progress Bar */}
-          <div style={{ background: '#1f2937', borderRadius: '8px', padding: '16px', marginBottom: '20px' }}>
+          <div style={{ background: 'var(--bg-surface)', borderRadius: '8px', padding: '16px', marginBottom: '20px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-              <span style={{ fontSize: '14px', fontWeight: 600, color: '#f9fafb' }}>Audit Progress</span>
+              <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)' }}>Audit Progress</span>
               <span style={{ fontSize: '14px', fontWeight: 700, color: '#3b82f6' }}>{data.progress_percentage}%</span>
             </div>
-            <div style={{ height: '8px', background: '#374151', borderRadius: '4px', overflow: 'hidden', marginBottom: '12px' }}>
-              <div style={{ height: '100%', width: `${data.progress_percentage}%`, background: 'linear-gradient(90deg, #3b82f6, #06b6d4)', borderRadius: '4px', transition: 'width 0.5s' }} />
+            <div style={{ height: '8px', background: 'var(--border-subtle)', borderRadius: '4px', overflow: 'hidden', marginBottom: '12px' }}>
+              <div style={{ height: '100%', width: `${data.progress_percentage}%`, background: 'var(--accent-primary)', borderRadius: '4px', transition: 'width 0.5s' }} />
             </div>
             <div style={{ display: 'flex', gap: '20px', fontSize: '13px' }}>
               {[
@@ -109,7 +109,7 @@ const ChecklistAuditConsole: React.FC<{ assessmentId: string }> = ({ assessmentI
                 { label: 'Fail', val: data.fail, color: '#ef4444' },
                 { label: 'N/A', val: data.not_applicable, color: '#3b82f6' },
                 { label: 'Pending', val: data.pending, color: '#6b7280' },
-                { label: 'Total', val: data.total, color: '#9ca3af' },
+                { label: 'Total', val: data.total, color: 'var(--text-secondary)' },
               ].map(s => (
                 <span key={s.label} style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                   <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: s.color, display: 'inline-block' }} />
@@ -123,7 +123,7 @@ const ChecklistAuditConsole: React.FC<{ assessmentId: string }> = ({ assessmentI
           {/* Checklist Items */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             {data.items.map(item => (
-              <div key={item.checklist_item_id} style={{ background: '#1f2937', borderRadius: '8px', overflow: 'hidden', border: '1px solid #374151' }}>
+              <div key={item.checklist_item_id} style={{ background: 'var(--bg-surface)', borderRadius: '8px', overflow: 'hidden', border: '1px solid var(--border-subtle)' }}>
                 {/* Row */}
                 <div style={{ padding: '12px 16px', display: 'flex', alignItems: 'center', gap: '12px', cursor: 'pointer' }}
                   onClick={() => setExpandedId(expandedId === item.checklist_item_id ? null : item.checklist_item_id)}>
@@ -133,7 +133,7 @@ const ChecklistAuditConsole: React.FC<{ assessmentId: string }> = ({ assessmentI
                       <span style={{ fontSize: '11px', fontFamily: 'monospace', color: '#6b7280' }}>{item.control_id}</span>
                       <span style={{ fontSize: '11px', color: '#4b5563' }}>{item.category}</span>
                     </div>
-                    <div style={{ fontSize: '14px', fontWeight: 500, color: '#f9fafb', marginTop: '2px' }}>{item.title}</div>
+                    <div style={{ fontSize: '14px', fontWeight: 500, color: 'var(--text-primary)', marginTop: '2px' }}>{item.title}</div>
                   </div>
                   <span style={verdictStyle(item.verdict)}>{item.verdict}</span>
                   <ChevronDown size={14} color="#6b7280" style={{ transform: expandedId === item.checklist_item_id ? 'rotate(180deg)' : 'rotate(0)', transition: '0.2s' }} />
@@ -141,19 +141,19 @@ const ChecklistAuditConsole: React.FC<{ assessmentId: string }> = ({ assessmentI
 
                 {/* Expanded panel */}
                 {expandedId === item.checklist_item_id && (
-                  <div style={{ padding: '12px 16px', borderTop: '1px solid #374151', background: '#111827' }}>
+                  <div style={{ padding: '12px 16px', borderTop: '1px solid #374151', background: 'var(--bg-elevated)' }}>
                     {item.assessor_notes && (
-                      <div style={{ fontSize: '13px', color: '#9ca3af', marginBottom: '12px', fontStyle: 'italic' }}>
+                      <div style={{ fontSize: '13px', color: 'var(--text-secondary)', marginBottom: '12px', fontStyle: 'italic' }}>
                         Note: {item.assessor_notes}
                       </div>
                     )}
                     <div style={{ marginBottom: '10px' }}>
-                      <label style={{ fontSize: '12px', color: '#9ca3af', display: 'block', marginBottom: '4px' }}>Assessor Notes</label>
+                      <label style={{ fontSize: '12px', color: 'var(--text-secondary)', display: 'block', marginBottom: '4px' }}>Assessor Notes</label>
                       <textarea
                         value={editNotes[item.checklist_item_id] ?? item.assessor_notes}
                         onChange={e => setEditNotes(p => ({ ...p, [item.checklist_item_id]: e.target.value }))}
                         rows={2}
-                        style={{ width: '100%', background: '#1f2937', border: '1px solid #374151', color: '#e5e7eb', borderRadius: '6px', padding: '6px 10px', fontSize: '13px', resize: 'vertical', boxSizing: 'border-box' }}
+                        style={{ width: '100%', background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)', color: 'var(--text-primary)', borderRadius: '6px', padding: '6px 10px', fontSize: '13px', resize: 'vertical', boxSizing: 'border-box' }}
                       />
                     </div>
                     <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>

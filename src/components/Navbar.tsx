@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import {
-  Shield, ShieldCheck, History, UserCheck, Info, ChevronDown,
+  ShieldCheck, History, UserCheck, Info, ChevronDown,
   ClipboardList, Search, TrendingUp, KeyRound, FileText,
   LayoutDashboard, BarChart3, Kanban
 } from 'lucide-react';
@@ -80,34 +80,23 @@ export const Navbar: React.FC<NavbarProps> = ({
     return map[role] || '#6b7280';
   };
 
-  const tabBtn = (isActive: boolean, moduleType: 'M1' | 'M2' | 'M3' = 'M1'): React.CSSProperties => {
-    let activeBg = 'linear-gradient(135deg, #06b6d4, #0284c7)';
-    let activeShadow = '0 4px 12px rgba(6,182,212,0.3)';
-
-    if (moduleType === 'M2') {
-      activeBg = 'linear-gradient(135deg, #7c3aed, #6d28d9)';
-      activeShadow = '0 4px 12px rgba(124,58,237,0.3)';
-    } else if (moduleType === 'M3') {
-      activeBg = 'linear-gradient(135deg, #10b981, #059669)';
-      activeShadow = '0 4px 12px rgba(16,185,129,0.3)';
-    }
-
+  const tabBtn = (isActive: boolean, _moduleType: 'M1' | 'M2' | 'M3' = 'M1'): React.CSSProperties => {
     return {
       display: 'flex', alignItems: 'center', gap: '0.4rem',
-      padding: '0.42rem 0.8rem', borderRadius: '8px', border: 'none',
-      background: isActive ? activeBg : 'transparent',
-      color: isActive ? '#ffffff' : 'var(--text-muted)',
-      fontWeight: isActive ? 600 : 500, fontSize: '0.8rem',
-      cursor: 'pointer', transition: 'all 0.2s', whiteSpace: 'nowrap' as const,
-      boxShadow: isActive ? activeShadow : 'none',
+      padding: '0.42rem 0.78rem', borderRadius: '6px',
+      border: isActive ? '1px solid var(--accent-primary)' : '1px solid transparent',
+      background: isActive ? 'var(--accent-primary)' : 'transparent',
+      color: isActive ? '#ffffff' : 'var(--text-secondary)',
+      fontWeight: isActive ? 600 : 500, fontSize: '0.79rem',
+      cursor: 'pointer', transition: 'background-color 0.15s, color 0.15s', whiteSpace: 'nowrap' as const,
     };
   };
 
   return (
     <header className="no-print" style={{
       borderBottom: '1px solid var(--border-subtle)',
-      background: 'rgba(9, 13, 22, 0.97)',
-      backdropFilter: 'blur(16px)', position: 'sticky', top: 0, zIndex: 100
+      background: 'var(--bg-canvas)',
+      position: 'sticky', top: 0, zIndex: 100
     }}>
       {/* Top Row */}
       <div style={{
@@ -117,28 +106,33 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Brand */}
         <div
-          style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', cursor: 'pointer' }}
+          style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', cursor: 'pointer' }}
           onClick={() => setActiveTab('scanner')}
         >
-          <div style={{
-            width: '40px', height: '40px', borderRadius: '12px',
-            background: 'linear-gradient(135deg, #06b6d4, #0284c7)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            boxShadow: '0 0 20px rgba(6,182,212,0.4)'
-          }}>
-            <Shield size={22} color="#fff" />
-          </div>
+          <img
+            src="/cybershield-emblem.png"
+            alt="CyberShield Logo"
+            style={{
+              width: '38px',
+              height: '38px',
+              borderRadius: '8px',
+              objectFit: 'cover',
+              border: '1px solid var(--border-subtle)',
+              background: 'var(--bg-surface)'
+            }}
+          />
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <span style={{
-                fontSize: '1.15rem', fontWeight: 800, letterSpacing: '-0.02em',
-                background: 'linear-gradient(135deg,#fff,#94a3b8)',
-                WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent'
+                fontSize: '1.12rem', fontWeight: 700, letterSpacing: '0.01em', color: 'var(--text-primary)'
               }}>CyberShield</span>
-              <span className="badge badge-info" style={{ fontSize: '0.6rem' }}>Modules 1, 2 &amp; 3</span>
+              <span style={{
+                fontSize: '0.62rem', fontWeight: 600, padding: '0.15rem 0.45rem',
+                borderRadius: '4px', background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)', color: 'var(--text-secondary)'
+              }}>Enterprise</span>
             </div>
             <p style={{ margin: 0, fontSize: '0.68rem', color: 'var(--text-dim)', fontWeight: 500 }}>
-              SE331 | Group 02 | Fall 2026
+              Web Application Security &amp; Risk Platform
             </p>
           </div>
         </div>
@@ -148,9 +142,9 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             onClick={onOpenTeamInfo}
             className="btn btn-secondary btn-sm"
-            style={{ fontSize: '0.72rem', gap: '0.4rem', border: '1px solid rgba(6,182,212,0.3)' }}
+            style={{ fontSize: '0.72rem', gap: '0.4rem' }}
           >
-            <Info size={13} color="#06b6d4" /><span>Group 02 | SE331</span>
+            <Info size={13} color="var(--accent-text)" /><span>Platform Info</span>
           </button>
 
           <button
@@ -158,12 +152,12 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="btn btn-secondary btn-sm"
             style={{
               fontSize: '0.72rem', gap: '0.4rem',
-              background: 'rgba(6,182,212,0.1)',
-              borderColor: 'rgba(6,182,212,0.35)',
-              color: 'var(--cyan-primary)'
+              background: 'var(--accent-soft)',
+              borderColor: 'var(--accent-primary)',
+              color: 'var(--accent-text)'
             }}
           >
-            <UserCheck size={13} color="var(--cyan-primary)" /><span>Switch Role</span>
+            <UserCheck size={13} color="var(--accent-text)" /><span>Switch Role</span>
           </button>
 
           {/* Role Badge Dropdown */}
@@ -172,7 +166,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => setShowRoleDropdown(!showRoleDropdown)}
               style={{
                 display: 'flex', alignItems: 'center', gap: '0.55rem',
-                background: 'rgba(30,41,59,0.85)', border: '1px solid var(--border-subtle)',
+                background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)',
                 padding: '0.4rem 0.75rem', borderRadius: '10px',
                 color: 'var(--text-main)', cursor: 'pointer', fontSize: '0.8rem'
               }}
@@ -241,13 +235,12 @@ export const Navbar: React.FC<NavbarProps> = ({
         display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap'
       }}>
 
-        {/* Module 1 Tabs */}
+        {/* Recon & Scanner Tabs */}
         <div style={{
           display: 'flex', alignItems: 'center', gap: '0.2rem',
-          background: 'rgba(15,23,42,0.6)', padding: '0.22rem',
-          borderRadius: '10px', border: '1px solid var(--border-subtle)'
+          background: 'var(--bg-surface)', padding: '0.2rem',
+          borderRadius: '8px', border: '1px solid var(--border-subtle)'
         }}>
-          <span style={{ fontSize: '0.6rem', color: '#06b6d4', fontWeight: 700, padding: '0 0.45rem', letterSpacing: '0.05em' }}>M1</span>
           {module1Tabs.map(({ id, label, icon: Icon }) => (
             <button key={id} onClick={() => setActiveTab(id)} style={tabBtn(activeTab === id, 'M1')}>
               <Icon size={14} /><span>{label}</span>
@@ -255,15 +248,12 @@ export const Navbar: React.FC<NavbarProps> = ({
           ))}
         </div>
 
-        <div style={{ width: '1px', height: '22px', background: 'var(--border-subtle)' }} />
-
-        {/* Module 2 Tabs */}
+        {/* Assessments & Remediation Tabs */}
         <div style={{
           display: 'flex', alignItems: 'center', gap: '0.2rem',
-          background: 'rgba(15,23,42,0.6)', padding: '0.22rem',
-          borderRadius: '10px', border: '1px solid rgba(124,58,237,0.35)'
+          background: 'var(--bg-surface)', padding: '0.2rem',
+          borderRadius: '8px', border: '1px solid var(--border-subtle)'
         }}>
-          <span style={{ fontSize: '0.6rem', color: '#8b5cf6', fontWeight: 700, padding: '0 0.45rem', letterSpacing: '0.05em' }}>M2</span>
           {module2Tabs.map(({ id, label, icon: Icon }) => (
             <button key={id} onClick={() => setActiveTab(id)} style={tabBtn(activeTab === id, 'M2')}>
               <Icon size={14} /><span>{label}</span>
@@ -271,15 +261,12 @@ export const Navbar: React.FC<NavbarProps> = ({
           ))}
         </div>
 
-        <div style={{ width: '1px', height: '22px', background: 'var(--border-subtle)' }} />
-
-        {/* Module 3 Tabs */}
+        {/* Executive & Governance Tabs */}
         <div style={{
           display: 'flex', alignItems: 'center', gap: '0.2rem',
-          background: 'rgba(15,23,42,0.6)', padding: '0.22rem',
-          borderRadius: '10px', border: '1px solid rgba(16,185,129,0.35)'
+          background: 'var(--bg-surface)', padding: '0.2rem',
+          borderRadius: '8px', border: '1px solid var(--border-subtle)'
         }}>
-          <span style={{ fontSize: '0.6rem', color: '#10b981', fontWeight: 700, padding: '0 0.45rem', letterSpacing: '0.05em' }}>M3</span>
           {module3Tabs.map(({ id, label, icon: Icon }) => (
             <button key={id} onClick={() => setActiveTab(id)} style={tabBtn(activeTab === id, 'M3')}>
               <Icon size={14} /><span>{label}</span>
@@ -288,11 +275,11 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
 
         {/* Role indicator pill */}
-        <div style={{ marginLeft: 'auto', fontSize: '0.68rem', color: '#6b7280', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+        <div style={{ marginLeft: 'auto', fontSize: '0.68rem', color: 'var(--text-dim)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
           <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: dotColor(currentUser.role) }} />
           {isCustomer
-            ? 'Customer View - Limited Module 2 Access'
-            : `${getRoleTitle(currentUser.role)} - Full Access`}
+            ? 'Customer Portal'
+            : `${getRoleTitle(currentUser.role)}`}
         </div>
       </div>
     </header>

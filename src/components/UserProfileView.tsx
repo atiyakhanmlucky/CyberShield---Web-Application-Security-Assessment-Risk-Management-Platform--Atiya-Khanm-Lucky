@@ -115,13 +115,13 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
   };
 
   const rbacCapabilities = [
-    { title: 'Submit Website Scans (FR-1.3)', customer: true, dev: true, assessor: true, manager: true, admin: true },
-    { title: 'View Score & Grade (FR-1.10)', customer: true, dev: true, assessor: true, manager: true, admin: true },
-    { title: 'Nginx/Apache/Django Fixes (FR-1.12)', customer: true, dev: true, assessor: true, manager: true, admin: true },
-    { title: 'Request Full Assessment (FR-1.13)', customer: true, dev: false, assessor: true, manager: true, admin: true },
-    { title: 'Security Audit Trail (FR-1.17)', customer: false, dev: false, assessor: true, manager: true, admin: true },
+    { title: 'Submit Website Scans', customer: true, dev: true, assessor: true, manager: true, admin: true },
+    { title: 'View Score & Grade', customer: true, dev: true, assessor: true, manager: true, admin: true },
+    { title: 'Nginx/Apache/Django Fixes', customer: true, dev: true, assessor: true, manager: true, admin: true },
+    { title: 'Request Full Assessment', customer: true, dev: false, assessor: true, manager: true, admin: true },
+    { title: 'Security Audit Trail', customer: false, dev: false, assessor: true, manager: true, admin: true },
     { title: 'Inbound Inquiries Pipeline', customer: false, dev: false, assessor: true, manager: true, admin: true },
-    { title: 'User Role Management (FR-1.2)', customer: false, dev: false, assessor: false, manager: false, admin: true },
+    { title: 'User Role Management', customer: false, dev: false, assessor: false, manager: false, admin: true },
     { title: 'System Engine Health Diagnostics', customer: false, dev: false, assessor: false, manager: false, admin: true }
   ];
 
@@ -136,7 +136,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
             <h1 style={{ fontSize: '1.75rem', fontWeight: 800, letterSpacing: '-0.02em' }}>
               User Profile & Role-Based Access Control (RBAC)
             </h1>
-            <span className="badge badge-info">FR-1.1 & FR-1.2</span>
+            
           </div>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem', marginTop: '0.25rem' }}>
             JWT authentication verification, role permission policies, and system governance.
@@ -162,7 +162,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
           borderRadius: '8px', 
           background: 'rgba(16, 185, 129, 0.15)', 
           border: '1px solid rgba(16, 185, 129, 0.3)', 
-          color: '#6ee7b7', 
+          color: 'var(--status-pass)', 
           fontSize: '0.825rem',
           display: 'flex',
           alignItems: 'center',
@@ -183,17 +183,17 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
               <div style={{ 
                 width: '56px', 
                 height: '56px', 
-                borderRadius: '14px', 
-                background: 'linear-gradient(135deg, #06b6d4, #0284c7)', 
+                borderRadius: '10px', 
+                background: 'var(--bg-elevated)', 
+                border: '1px solid var(--border-subtle)',
                 display: 'flex', 
                 alignItems: 'center', 
-                justifyContent: 'center',
-                boxShadow: '0 4px 20px rgba(6, 182, 212, 0.4)'
+                justifyContent: 'center'
               }}>
-                <User size={28} color="#ffffff" />
+                <User size={26} color="var(--accent-text)" />
               </div>
               <div>
-                <h2 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#f8fafc' }}>{currentUser.name}</h2>
+                <h2 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-primary)' }}>{currentUser.name}</h2>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginTop: '0.2rem' }}>
                   <span className="badge badge-info" style={{ textTransform: 'capitalize' }}>{currentUser.role}</span>
                   {currentUser.studentId && (
@@ -208,11 +208,11 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.825rem', borderTop: '1px solid var(--border-subtle)', paddingTop: '1rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                 <span style={{ color: 'var(--text-muted)' }}>Email Address:</span>
-                <span style={{ fontWeight: 600, color: '#f8fafc' }}>{currentUser.email}</span>
+                <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{currentUser.email}</span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                 <span style={{ color: 'var(--text-muted)' }}>Organization:</span>
-                <span style={{ fontWeight: 600, color: '#f8fafc' }}>{currentUser.organization}</span>
+                <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{currentUser.organization}</span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                 <span style={{ color: 'var(--text-muted)' }}>Authentication Protocol:</span>
@@ -228,7 +228,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
               <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--cyan-primary)', textTransform: 'uppercase', marginBottom: '0.25rem' }}>
                 Assigned Role Scope
               </div>
-              <p style={{ fontSize: '0.785rem', color: '#cbd5e1', lineHeight: 1.5 }}>
+              <p style={{ fontSize: '0.785rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
                 {roleDescriptions[currentUser.role]}
               </p>
             </div>
@@ -238,7 +238,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
           <div className="glass-panel" style={{ padding: '1.5rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
               <Layers size={18} color="var(--cyan-primary)" />
-              <h3 style={{ fontSize: '0.95rem', fontWeight: 700 }}>Switch Role Persona (FR-1.18)</h3>
+              <h3 style={{ fontSize: '0.95rem', fontWeight: 700 }}>Switch Role Persona</h3>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
               {SYSTEM_USERS.map((user) => {
@@ -252,7 +252,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                       borderRadius: '8px',
                       cursor: 'pointer',
                       border: isSelected ? '1px solid var(--cyan-primary)' : '1px solid var(--border-subtle)',
-                      background: isSelected ? 'rgba(6, 182, 212, 0.15)' : 'rgba(30, 41, 59, 0.4)',
+                      background: isSelected ? 'rgba(6, 182, 212, 0.15)' : 'var(--bg-elevated)',
                       transition: 'all 0.15s ease'
                     }}
                   >
@@ -287,7 +287,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                   <span style={{ color: 'var(--text-muted)' }}>Service:</span>
-                  <span style={{ color: '#cbd5e1' }}>{apiHealth.service}</span>
+                  <span style={{ color: 'var(--text-secondary)' }}>{apiHealth.service}</span>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                   <span style={{ color: 'var(--text-muted)' }}>Endpoint:</span>
@@ -338,7 +338,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                       return (
                         <tr key={u.id}>
                           <td>
-                            <div style={{ fontWeight: 600, color: '#f8fafc', fontSize: '0.85rem' }}>{u.name}</div>
+                            <div style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: '0.85rem' }}>{u.name}</div>
                             <div style={{ fontSize: '0.725rem', color: 'var(--text-muted)' }}>{u.organization}</div>
                           </td>
                           <td style={{ fontSize: '0.75rem', color: 'var(--text-dim)' }}>
@@ -385,7 +385,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
             </div>
             
             <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '1.25rem' }}>
-              Comparison of functional capabilities across all 5 stakeholder roles under Module 1.
+              Comparison of functional capabilities across all 5 stakeholder roles.
             </p>
 
             <div style={{ overflowX: 'auto' }}>
@@ -403,7 +403,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                 <tbody>
                   {rbacCapabilities.map((cap, idx) => (
                     <tr key={idx}>
-                      <td style={{ fontSize: '0.8rem', fontWeight: 500, color: '#f1f5f9' }}>
+                      <td style={{ fontSize: '0.8rem', fontWeight: 500, color: 'var(--text-primary)' }}>
                         {cap.title}
                       </td>
                       <td style={{ textAlign: 'center' }}>
@@ -433,7 +433,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <Key size={18} color="var(--cyan-primary)" />
-                <h3 style={{ fontSize: '0.95rem', fontWeight: 700 }}>Signed JWT Bearer Token (FR-1.1)</h3>
+                <h3 style={{ fontSize: '0.95rem', fontWeight: 700 }}>Signed JWT Bearer Token</h3>
               </div>
               <button
                 onClick={copyToken}

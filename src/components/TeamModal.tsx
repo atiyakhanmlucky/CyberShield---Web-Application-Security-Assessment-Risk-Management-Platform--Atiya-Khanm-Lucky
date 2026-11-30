@@ -15,8 +15,8 @@ export const TeamModal: React.FC<TeamModalProps> = ({ onClose }) => {
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.5rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <div style={{ width: '42px', height: '42px', borderRadius: '12px', background: 'linear-gradient(135deg, #06b6d4, #0284c7)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <Shield size={24} color="#ffffff" />
+            <div style={{ width: '42px', height: '42px', borderRadius: '8px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <Shield size={22} color="var(--accent-text)" />
             </div>
             <div>
               <h2 style={{ fontSize: '1.35rem', fontWeight: 800 }}>CyberShield Platform</h2>
@@ -31,11 +31,11 @@ export const TeamModal: React.FC<TeamModalProps> = ({ onClose }) => {
         </div>
 
         {/* Project Overview */}
-        <div style={{ marginBottom: '1.75rem', background: 'rgba(9, 13, 22, 0.7)', padding: '1.25rem', borderRadius: '10px', border: '1px solid var(--border-subtle)' }}>
+        <div style={{ marginBottom: '1.75rem', background: 'var(--bg-surface)', padding: '1.25rem', borderRadius: '10px', border: '1px solid var(--border-subtle)' }}>
           <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-dim)', textTransform: 'uppercase', marginBottom: '0.35rem' }}>
             Full Module 1 Scope: Website Submission, Basic Security Report & User Management
           </div>
-          <p style={{ fontSize: '0.825rem', color: '#cbd5e1', lineHeight: 1.6 }}>
+          <p style={{ fontSize: '0.825rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
             CyberShield provides organizations with safe automated security audits covering HTTPS transport encryption, SSL/TLS certificate chains, 6 core security headers (HSTS, CSP, XFO, XCTO, RP, PP), cookie security flags, and server banner masking. Built with React, TypeScript, and Django REST Framework.
           </p>
         </div>
@@ -49,57 +49,57 @@ export const TeamModal: React.FC<TeamModalProps> = ({ onClose }) => {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
             
             {/* Member 1: MD. ABU NAYEM */}
-            <div style={{ padding: '1rem', background: 'rgba(15, 23, 42, 0.8)', borderRadius: '10px', border: '1px solid rgba(6, 182, 212, 0.25)', display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
+            <div style={{ padding: '1rem', background: 'var(--bg-elevated)', borderRadius: '10px', border: '1px solid rgba(6, 182, 212, 0.25)', display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
               <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: 'rgba(6, 182, 212, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                 <Server size={18} color="var(--cyan-primary)" />
               </div>
               <div style={{ flex: 1 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <div style={{ fontWeight: 700, color: '#f8fafc', fontSize: '0.95rem' }}>MD. ABU NAYEM</div>
+                  <div style={{ fontWeight: 700, color: 'var(--text-primary)', fontSize: '0.95rem' }}>MD. ABU NAYEM</div>
                   <span className="font-mono badge badge-info" style={{ fontSize: '0.7rem' }}>ID: 232-35-332</span>
                 </div>
                 <div style={{ fontSize: '0.8rem', color: 'var(--cyan-primary)', fontWeight: 600, marginTop: '0.15rem' }}>
                   User Access, URL Submission & Transport Encryption (FR-1.1 – FR-1.6)
                 </div>
-                <p style={{ fontSize: '0.775rem', color: '#94a3b8', marginTop: '0.35rem', lineHeight: 1.4 }}>
+                <p style={{ fontSize: '0.775rem', color: 'var(--text-secondary)', marginTop: '0.35rem', lineHeight: 1.4 }}>
                   User Login, Role-Based Access Control, Website URL Submission, Restricted URL Protection, SSL Certificate Inspection, and HTTPS Redirection Check.
                 </p>
               </div>
             </div>
 
             {/* Member 2: OVIJEET SAHA */}
-            <div style={{ padding: '1rem', background: 'rgba(15, 23, 42, 0.8)', borderRadius: '10px', border: '1px solid rgba(59, 130, 246, 0.25)', display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
+            <div style={{ padding: '1rem', background: 'var(--bg-elevated)', borderRadius: '10px', border: '1px solid rgba(59, 130, 246, 0.25)', display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
               <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: 'rgba(59, 130, 246, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                 <Layout size={18} color="#60a5fa" />
               </div>
               <div style={{ flex: 1 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <div style={{ fontWeight: 700, color: '#f8fafc', fontSize: '0.95rem' }}>OVIJEET SAHA</div>
+                  <div style={{ fontWeight: 700, color: 'var(--text-primary)', fontSize: '0.95rem' }}>OVIJEET SAHA</div>
                   <span className="font-mono badge badge-info" style={{ fontSize: '0.7rem' }}>ID: 232-35-457</span>
                 </div>
                 <div style={{ fontSize: '0.8rem', color: '#60a5fa', fontWeight: 600, marginTop: '0.15rem' }}>
                   Security Headers, Vulnerability Scoring & Remediation Guides (FR-1.7 – FR-1.12)
                 </div>
-                <p style={{ fontSize: '0.775rem', color: '#94a3b8', marginTop: '0.35rem', lineHeight: 1.4 }}>
+                <p style={{ fontSize: '0.775rem', color: 'var(--text-secondary)', marginTop: '0.35rem', lineHeight: 1.4 }}>
                   Security Headers Audit, Cookie Security Check, Information Leak Detection, Security Score & Grade, Vulnerability Findings View, and Remediation Fix Guide.
                 </p>
               </div>
             </div>
 
             {/* Member 3: ATIYA KHANM LUCKY */}
-            <div style={{ padding: '1rem', background: 'rgba(15, 23, 42, 0.8)', borderRadius: '10px', border: '1px solid rgba(16, 185, 129, 0.25)', display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
+            <div style={{ padding: '1rem', background: 'var(--bg-elevated)', borderRadius: '10px', border: '1px solid rgba(16, 185, 129, 0.25)', display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
               <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: 'rgba(16, 185, 129, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                 <Database size={18} color="#34d399" />
               </div>
               <div style={{ flex: 1 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <div style={{ fontWeight: 700, color: '#f8fafc', fontSize: '0.95rem' }}>ATIYA KHANM LUCKY</div>
+                  <div style={{ fontWeight: 700, color: 'var(--text-primary)', fontSize: '0.95rem' }}>ATIYA KHANM LUCKY</div>
                   <span className="font-mono badge badge-info" style={{ fontSize: '0.7rem' }}>ID: 232-35-422</span>
                 </div>
                 <div style={{ fontSize: '0.8rem', color: '#34d399', fontWeight: 600, marginTop: '0.15rem' }}>
                   Assessment Requests, History & Audit Operations (FR-1.13 – FR-1.18)
                 </div>
-                <p style={{ fontSize: '0.775rem', color: '#94a3b8', marginTop: '0.35rem', lineHeight: 1.4 }}>
+                <p style={{ fontSize: '0.775rem', color: 'var(--text-secondary)', marginTop: '0.35rem', lineHeight: 1.4 }}>
                   Full Assessment Request, Scan History Log, One-Click Re-Scan, User Profile View, Activity Audit Trail, and Role Persona Switcher.
                 </p>
               </div>

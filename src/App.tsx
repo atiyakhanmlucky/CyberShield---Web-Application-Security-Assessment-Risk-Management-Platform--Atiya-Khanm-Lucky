@@ -120,12 +120,13 @@ export const App: React.FC = () => {
       {toastMessage && (
         <div className="no-print" style={{
           position: 'fixed', bottom: '2rem', right: '2rem',
-          background: 'linear-gradient(135deg, #06b6d4, #0284c7)',
-          color: '#fff', padding: '0.85rem 1.25rem', borderRadius: '10px',
-          boxShadow: '0 12px 30px rgba(6,182,212,0.4)', zIndex: 9999,
+          background: 'var(--bg-surface)',
+          border: '1px solid var(--accent-primary)',
+          color: 'var(--text-primary)', padding: '0.85rem 1.25rem', borderRadius: '8px',
+          boxShadow: 'var(--shadow-card)', zIndex: 9999,
           fontSize: '0.85rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.65rem'
         }}>
-          <Check size={16} color="#fff" />
+          <Check size={16} color="var(--accent-text)" />
           <span>{toastMessage}</span>
         </div>
       )}
@@ -206,9 +207,9 @@ export const App: React.FC = () => {
         )}
       </main>
 
-      <footer className="no-print" style={{ borderTop: '1px solid var(--border-subtle)', background: 'rgba(9,13,22,0.95)', padding: '1.25rem 1.5rem', marginTop: 'auto', fontSize: '0.75rem', color: 'var(--text-dim)' }}>
+      <footer className="no-print" style={{ borderTop: '1px solid var(--border-subtle)', background: 'var(--bg-canvas)', padding: '1.25rem 1.5rem', marginTop: 'auto', fontSize: '0.75rem', color: 'var(--text-dim)' }}>
         <div style={{ maxWidth: '1440px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
-          <div><strong style={{ color: '#cbd5e1' }}>CyberShield Platform</strong> • SE331 SecOps Lab Section 41_B2 (Fall 2026)</div>
+          <div><strong style={{ color: 'var(--text-secondary)' }}>CyberShield Platform</strong> • Enterprise Web Application Security &amp; Risk Management</div>
           <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
             <span>MD. Abu Nayem (232-35-332)</span><span>•</span>
             <span>Ovijeet Saha (232-35-457)</span><span>•</span>

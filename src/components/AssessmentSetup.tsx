@@ -104,32 +104,32 @@ const AssessmentSetup: React.FC<AssessmentSetupProps> = ({ onSelectAssessment })
   };
 
   const inputStyle: React.CSSProperties = {
-    width: '100%', background: '#111827', border: '1px solid #374151',
-    color: '#e5e7eb', borderRadius: '6px', padding: '8px 12px',
+    width: '100%', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)',
+    color: 'var(--text-primary)', borderRadius: '6px', padding: '8px 12px',
     fontSize: '14px', boxSizing: 'border-box',
   };
 
   const labelStyle: React.CSSProperties = {
-    fontSize: '12px', color: '#9ca3af', display: 'block', marginBottom: '4px',
+    fontSize: '12px', color: 'var(--text-secondary)', display: 'block', marginBottom: '4px',
   };
 
   return (
-    <div style={{ padding: '24px', color: '#e5e7eb' }}>
+    <div style={{ padding: '24px', color: 'var(--text-primary)' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '20px' }}>
         <ClipboardList size={22} color="#3b82f6" />
-        <h2 style={{ margin: 0, fontSize: '20px', fontWeight: 700, color: '#f9fafb' }}>
+        <h2 style={{ margin: 0, fontSize: '20px', fontWeight: 700, color: 'var(--text-primary)' }}>
           Assessment Setup & Scope Definition
         </h2>
-        <span style={{ fontSize: '12px', color: '#6b7280', marginLeft: 'auto' }}>FR-2.1, FR-2.6</span>
+        
       </div>
 
       {successMsg && (
-        <div style={{ background: '#14532d', border: '1px solid #22c55e', borderRadius: '8px', padding: '12px', marginBottom: '16px', color: '#86efac' }}>
+        <div style={{ background: 'var(--status-pass-soft)', border: '1px solid #22c55e', borderRadius: '8px', padding: '12px', marginBottom: '16px', color: 'var(--status-pass)' }}>
           {successMsg}
         </div>
       )}
       {error && (
-        <div style={{ background: '#7f1d1d', border: '1px solid #ef4444', borderRadius: '8px', padding: '12px', marginBottom: '16px', color: '#fca5a5' }}>
+        <div style={{ background: 'var(--status-fail-soft)', border: '1px solid #ef4444', borderRadius: '8px', padding: '12px', marginBottom: '16px', color: 'var(--status-fail)' }}>
           {error}
         </div>
       )}
@@ -147,8 +147,8 @@ const AssessmentSetup: React.FC<AssessmentSetupProps> = ({ onSelectAssessment })
       </button>
 
       {showForm && (
-        <form onSubmit={handleSubmit} style={{ background: '#1f2937', borderRadius: '8px', padding: '20px', marginBottom: '24px' }}>
-          <h3 style={{ margin: '0 0 16px', fontSize: '16px', color: '#f9fafb' }}>New Assessment Project</h3>
+        <form onSubmit={handleSubmit} style={{ background: 'var(--bg-surface)', borderRadius: '8px', padding: '20px', marginBottom: '24px' }}>
+          <h3 style={{ margin: '0 0 16px', fontSize: '16px', color: 'var(--text-primary)' }}>New Assessment Project</h3>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px', marginBottom: '14px' }}>
             <div>
               <label style={labelStyle}>Assessment Title *</label>
@@ -202,18 +202,18 @@ const AssessmentSetup: React.FC<AssessmentSetupProps> = ({ onSelectAssessment })
         </form>
       )}
 
-      {loading && <div style={{ color: '#9ca3af' }}>Loading assessments...</div>}
+      {loading && <div style={{ color: 'var(--text-secondary)' }}>Loading assessments...</div>}
 
       {assessments.length > 0 && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#f9fafb', margin: '0 0 8px' }}>
+          <h3 style={{ fontSize: '16px', fontWeight: 600, color: 'var(--text-primary)', margin: '0 0 8px' }}>
             Active Assessments ({assessments.length})
           </h3>
           {assessments.map(a => (
             <div key={a.id}
               onClick={() => onSelectAssessment && onSelectAssessment(a.id)}
               style={{
-                background: '#1f2937', borderRadius: '8px', padding: '16px',
+                background: 'var(--bg-surface)', borderRadius: '8px', padding: '16px',
                 borderLeft: `4px solid ${statusColors[a.status] || '#6b7280'}`,
                 cursor: onSelectAssessment ? 'pointer' : 'default',
                 transition: 'background 0.15s',
@@ -222,7 +222,7 @@ const AssessmentSetup: React.FC<AssessmentSetupProps> = ({ onSelectAssessment })
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '8px' }}>
                 <div>
-                  <div style={{ fontSize: '16px', fontWeight: 600, color: '#f9fafb', marginBottom: '4px' }}>{a.title}</div>
+                  <div style={{ fontSize: '16px', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '4px' }}>{a.title}</div>
                   <div style={{ display: 'flex', gap: '12px', fontSize: '12px', color: '#6b7280' }}>
                     <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                       <Globe size={12} /> {a.target_organization || a.target_url}
@@ -245,10 +245,10 @@ const AssessmentSetup: React.FC<AssessmentSetupProps> = ({ onSelectAssessment })
                     {a.status}
                   </span>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <div style={{ width: '80px', height: '6px', background: '#374151', borderRadius: '3px' }}>
+                    <div style={{ width: '80px', height: '6px', background: 'var(--border-subtle)', borderRadius: '3px' }}>
                       <div style={{ width: `${a.completion_percentage}%`, height: '100%', background: '#3b82f6', borderRadius: '3px' }} />
                     </div>
-                    <span style={{ fontSize: '11px', color: '#9ca3af' }}>{a.completion_percentage}%</span>
+                    <span style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>{a.completion_percentage}%</span>
                   </div>
                 </div>
               </div>

@@ -67,7 +67,7 @@ export const ExecutiveReportExportCenter: React.FC = () => {
   const [selectedOrgName, setSelectedOrgName] = useState<string>('All');
   const [stakeholderAlerts, setStakeholderAlerts] = useState<StakeholderAlert[]>([]);
 
-  // FR-3.18: Share Link
+  // Share Link
   const [shareLink, setShareLink] = useState<string | null>(null);
   const [isGeneratingShare, setIsGeneratingShare] = useState<boolean>(false);
   const [copiedLink, setCopiedLink] = useState<boolean>(false);
@@ -160,21 +160,21 @@ export const ExecutiveReportExportCenter: React.FC = () => {
   };
 
   return (
-    <div style={{ maxWidth: '1440px', margin: '0 auto', padding: '1.5rem', color: '#e2e8f0' }}>
+    <div style={{ maxWidth: '1440px', margin: '0 auto', padding: '1.5rem', color: 'var(--text-primary)' }}>
 
       {/* Header Controls (Hidden during print) */}
       <div className="no-print" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.5rem' }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: 'linear-gradient(135deg, #10b981, #059669)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <FileText size={20} color="#fff" />
+            <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: '#161b22', border: '1px solid #262e3d', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <FileText size={18} color="#38bdf8" />
             </div>
             <div>
-              <h1 style={{ margin: 0, fontSize: '1.45rem', fontWeight: 800, letterSpacing: '-0.02em', color: '#f8fafc' }}>
+              <h1 style={{ margin: 0, fontSize: '1.45rem', fontWeight: 800, letterSpacing: '-0.02em', color: 'var(--text-primary)' }}>
                 Executive Reporting &amp; Compliance Center
               </h1>
               <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                FR-3.13 to FR-3.18 • Print-ready Executive PDF, Technical Remediation Export &amp; Audit Logs
+                Print-ready Executive PDF, Technical Remediation Export &amp; Audit Logs
               </p>
             </div>
           </div>
@@ -196,7 +196,7 @@ export const ExecutiveReportExportCenter: React.FC = () => {
             style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.75rem' }}
           >
             <Download size={13} />
-            <span>Export Audit CSV (FR-3.15)</span>
+            <span>Export Audit CSV</span>
           </button>
 
           <button
@@ -205,22 +205,22 @@ export const ExecutiveReportExportCenter: React.FC = () => {
             style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.75rem' }}
           >
             <Download size={13} />
-            <span>Technical JSON (FR-3.14)</span>
+            <span>Technical JSON</span>
           </button>
 
           <button
             onClick={handlePrintPdf}
             className="btn btn-primary btn-sm"
-            style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.75rem', background: 'linear-gradient(135deg, #10b981, #059669)' }}
+            style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.75rem' }}
           >
             <Printer size={13} />
-            <span>Print Executive PDF (FR-3.13)</span>
+            <span>Print Executive PDF</span>
           </button>
         </div>
       </div>
 
       {error && (
-        <div style={{ background: 'rgba(239, 68, 68, 0.15)', border: '1px solid #ef4444', borderRadius: '10px', padding: '1rem', marginBottom: '1.5rem', color: '#fca5a5' }}>
+        <div style={{ background: 'rgba(239, 68, 68, 0.15)', border: '1px solid #ef4444', borderRadius: '10px', padding: '1rem', marginBottom: '1.5rem', color: 'var(--status-fail)' }}>
           {error}
         </div>
       )}
@@ -233,13 +233,13 @@ export const ExecutiveReportExportCenter: React.FC = () => {
 
       {!loading && report && (
         <>
-          {/* FR-3.17: Multi-Organization Selector Banner (Hidden in print) */}
+          {/* Multi-Organization Selector Banner (Hidden in print) */}
           <div className="no-print card" style={{ padding: '1rem', marginBottom: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
               <Building2 size={18} color="#06b6d4" />
               <div>
-                <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#f8fafc' }}>
-                  Multi-Organization Security Portfolio (FR-3.17)
+                <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                  Multi-Organization Security Portfolio
                 </span>
                 <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'block' }}>
                   Switch between monitored client portfolios to review specific risk postures
@@ -278,13 +278,13 @@ export const ExecutiveReportExportCenter: React.FC = () => {
             </div>
           </div>
 
-          {/* FR-3.18: Assessment Summary Sharing Bar (Hidden in print) */}
-          <div className="no-print card" style={{ padding: '1rem', marginBottom: '1.5rem', background: 'rgba(15,23,42,0.8)', border: '1px solid rgba(139,92,246,0.35)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+          {/* Assessment Summary Sharing Bar (Hidden in print) */}
+          <div className="no-print card" style={{ padding: '1rem', marginBottom: '1.5rem', background: 'var(--bg-elevated)', border: '1px solid rgba(139,92,246,0.35)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
               <Share2 size={18} color="#8b5cf6" />
               <div>
-                <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#f8fafc' }}>
-                  Assessment Summary Sharing (FR-3.18)
+                <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                  Assessment Summary Sharing
                 </span>
                 <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'block' }}>
                   Generate secure, view-only executive summary links with automatic expiration
@@ -298,14 +298,14 @@ export const ExecutiveReportExportCenter: React.FC = () => {
                   onClick={handleGenerateShareLink}
                   disabled={isGeneratingShare}
                   className="btn btn-secondary btn-sm"
-                  style={{ fontSize: '0.75rem', borderColor: '#8b5cf6', color: '#c4b5fd' }}
+                  style={{ fontSize: '0.75rem', borderColor: '#8b5cf6', color: 'var(--accent-primary)' }}
                 >
                   <Share2 size={13} />
                   <span>{isGeneratingShare ? 'Generating...' : 'Create Secure Share Link'}</span>
                 </button>
               ) : (
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(0,0,0,0.4)', padding: '0.3rem 0.6rem', borderRadius: '8px', border: '1px solid #8b5cf6' }}>
-                  <span style={{ fontSize: '0.72rem', color: '#c4b5fd', maxWidth: '280px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', background: 'var(--bg-elevated)', padding: '0.3rem 0.6rem', borderRadius: '8px', border: '1px solid #8b5cf6' }}>
+                  <span style={{ fontSize: '0.72rem', color: 'var(--accent-primary)', maxWidth: '280px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                     {shareLink}
                   </span>
                   <button
@@ -325,22 +325,22 @@ export const ExecutiveReportExportCenter: React.FC = () => {
           <div
             id="executive-report-document"
             style={{
-              background: '#0d131f',
+              background: 'var(--bg-surface)',
               border: '1px solid var(--border-subtle)',
               borderRadius: '14px',
               padding: '2.5rem',
               boxShadow: '0 20px 45px rgba(0,0,0,0.5)',
-              color: '#e2e8f0'
+              color: 'var(--text-primary)'
             }}
           >
             {/* Report Letterhead */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '2px solid rgba(6,182,212,0.4)', paddingBottom: '1.25rem', marginBottom: '1.75rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '2px solid var(--border-subtle)', paddingBottom: '1.25rem', marginBottom: '1.75rem' }}>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.35rem' }}>
-                  <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'linear-gradient(135deg, #06b6d4, #0284c7)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <FileText size={18} color="#fff" />
+                  <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <FileText size={16} color="var(--accent-text)" />
                   </div>
-                  <span style={{ fontSize: '1.35rem', fontWeight: 900, color: '#f8fafc', letterSpacing: '-0.02em' }}>
+                  <span style={{ fontSize: '1.35rem', fontWeight: 900, color: 'var(--text-primary)', letterSpacing: '-0.02em' }}>
                     CyberShield
                   </span>
                   <span className="badge badge-info" style={{ fontSize: '0.65rem' }}>
@@ -353,7 +353,7 @@ export const ExecutiveReportExportCenter: React.FC = () => {
               </div>
 
               <div style={{ textAlign: 'right', fontSize: '0.75rem' }}>
-                <div style={{ fontWeight: 700, color: '#06b6d4', fontFamily: 'monospace' }}>
+                <div style={{ fontWeight: 700, color: 'var(--accent-text)', fontFamily: 'monospace' }}>
                   {report.report_id}
                 </div>
                 <div style={{ color: 'var(--text-dim)', marginTop: '0.2rem' }}>
@@ -366,10 +366,10 @@ export const ExecutiveReportExportCenter: React.FC = () => {
             </div>
 
             {/* Assessment Meta Banner */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', background: 'rgba(15,23,42,0.7)', padding: '1.25rem', borderRadius: '10px', border: '1px solid var(--border-subtle)', marginBottom: '1.75rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', background: 'var(--bg-elevated)', padding: '1.25rem', borderRadius: '10px', border: '1px solid var(--border-subtle)', marginBottom: '1.75rem' }}>
               <div>
                 <div style={{ fontSize: '0.68rem', color: 'var(--text-dim)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Target Organization</div>
-                <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#f8fafc', marginTop: '0.2rem' }}>{report.target_organization}</div>
+                <div style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: '0.2rem' }}>{report.target_organization}</div>
               </div>
               <div>
                 <div style={{ fontSize: '0.68rem', color: 'var(--text-dim)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Target Endpoint</div>
@@ -377,20 +377,20 @@ export const ExecutiveReportExportCenter: React.FC = () => {
               </div>
               <div>
                 <div style={{ fontSize: '0.68rem', color: 'var(--text-dim)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Compliance Framework</div>
-                <div style={{ fontSize: '0.82rem', fontWeight: 600, color: '#cbd5e1', marginTop: '0.2rem' }}>{report.compliance_framework}</div>
+                <div style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-secondary)', marginTop: '0.2rem' }}>{report.compliance_framework}</div>
               </div>
               <div>
                 <div style={{ fontSize: '0.68rem', color: 'var(--text-dim)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Audit Project Lead</div>
-                <div style={{ fontSize: '0.85rem', color: '#e2e8f0', marginTop: '0.2rem' }}>{report.lead_assessor}</div>
+                <div style={{ fontSize: '0.85rem', color: 'var(--text-primary)', marginTop: '0.2rem' }}>{report.lead_assessor}</div>
               </div>
             </div>
 
             {/* Executive Summary Narrative */}
             <div style={{ marginBottom: '1.75rem' }}>
-              <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#f8fafc', marginBottom: '0.6rem' }}>
+              <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '0.6rem' }}>
                 1. Executive Summary &amp; Assessment Scope
               </h3>
-              <p style={{ fontSize: '0.85rem', color: '#cbd5e1', lineHeight: 1.6, margin: 0 }}>
+              <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>
                 {report.executive_summary}
               </p>
             </div>
@@ -398,13 +398,13 @@ export const ExecutiveReportExportCenter: React.FC = () => {
             {/* Score & Key Findings Metrics Callout */}
             <div style={{ display: 'grid', gridTemplateColumns: 'minmax(200px, 1fr) minmax(320px, 2fr)', gap: '1.25rem', marginBottom: '1.75rem' }}>
               {/* Score Box */}
-              <div style={{ background: 'rgba(15,23,42,0.9)', border: '1px solid var(--border-subtle)', borderRadius: '10px', padding: '1.25rem', textAlign: 'center' }}>
+              <div style={{ background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: '10px', padding: '1.25rem', textAlign: 'center' }}>
                 <div style={{ fontSize: '0.72rem', color: 'var(--text-dim)', textTransform: 'uppercase', fontWeight: 700 }}>Security Health Rating</div>
                 <div style={{ fontSize: '3rem', fontWeight: 900, color: report.metrics.overall_score >= 80 ? '#10b981' : '#f59e0b', margin: '0.4rem 0 0.1rem' }}>
                   {report.metrics.overall_score}
                 </div>
                 <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-                  Grade <strong style={{ color: '#f8fafc' }}>{report.metrics.letter_grade}</strong> • Standard Evaluation
+                  Grade <strong style={{ color: 'var(--text-primary)' }}>{report.metrics.letter_grade}</strong> • Standard Evaluation
                 </div>
                 <div style={{ marginTop: '0.75rem', fontSize: '0.72rem', color: '#10b981' }}>
                   Remediation Rate: {report.metrics.remediation_rate}%
@@ -412,30 +412,30 @@ export const ExecutiveReportExportCenter: React.FC = () => {
               </div>
 
               {/* Findings Severity Table */}
-              <div style={{ background: 'rgba(15,23,42,0.9)', border: '1px solid var(--border-subtle)', borderRadius: '10px', padding: '1.25rem' }}>
-                <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#f8fafc', marginBottom: '0.75rem' }}>
+              <div style={{ background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: '10px', padding: '1.25rem' }}>
+                <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.75rem' }}>
                   Vulnerability Severity Distribution
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '0.6rem', textAlign: 'center' }}>
                   <div style={{ background: 'rgba(239,68,68,0.15)', padding: '0.6rem 0.3rem', borderRadius: '8px', border: '1px solid rgba(239,68,68,0.3)' }}>
                     <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#ef4444' }}>{report.metrics.critical_count}</div>
-                    <div style={{ fontSize: '0.65rem', color: '#fca5a5', fontWeight: 600 }}>Critical</div>
+                    <div style={{ fontSize: '0.65rem', color: 'var(--status-fail)', fontWeight: 600 }}>Critical</div>
                   </div>
                   <div style={{ background: 'rgba(249,115,22,0.15)', padding: '0.6rem 0.3rem', borderRadius: '8px', border: '1px solid rgba(249,115,22,0.3)' }}>
                     <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#f97316' }}>{report.metrics.high_count}</div>
-                    <div style={{ fontSize: '0.65rem', color: '#fdba74', fontWeight: 600 }}>High</div>
+                    <div style={{ fontSize: '0.65rem', color: '#c2410c', fontWeight: 600 }}>High</div>
                   </div>
                   <div style={{ background: 'rgba(245,158,11,0.15)', padding: '0.6rem 0.3rem', borderRadius: '8px', border: '1px solid rgba(245,158,11,0.3)' }}>
                     <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#f59e0b' }}>{report.metrics.medium_count}</div>
-                    <div style={{ fontSize: '0.65rem', color: '#fde047', fontWeight: 600 }}>Medium</div>
+                    <div style={{ fontSize: '0.65rem', color: 'var(--status-warn)', fontWeight: 600 }}>Medium</div>
                   </div>
                   <div style={{ background: 'rgba(16,185,129,0.15)', padding: '0.6rem 0.3rem', borderRadius: '8px', border: '1px solid rgba(16,185,129,0.3)' }}>
                     <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#10b981' }}>{report.metrics.low_count}</div>
-                    <div style={{ fontSize: '0.65rem', color: '#86efac', fontWeight: 600 }}>Low</div>
+                    <div style={{ fontSize: '0.65rem', color: 'var(--status-pass)', fontWeight: 600 }}>Low</div>
                   </div>
                   <div style={{ background: 'rgba(6,182,212,0.15)', padding: '0.6rem 0.3rem', borderRadius: '8px', border: '1px solid rgba(6,182,212,0.3)' }}>
-                    <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#06b6d4' }}>{report.metrics.resolved_count}</div>
-                    <div style={{ fontSize: '0.65rem', color: '#a5f3fc', fontWeight: 600 }}>Resolved</div>
+                    <div style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--accent-text)' }}>{report.metrics.resolved_count}</div>
+                    <div style={{ fontSize: '0.65rem', color: 'var(--accent-primary)', fontWeight: 600 }}>Resolved</div>
                   </div>
                 </div>
               </div>
@@ -443,8 +443,8 @@ export const ExecutiveReportExportCenter: React.FC = () => {
 
             {/* Top Findings Table */}
             <div style={{ marginBottom: '1.75rem' }}>
-              <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#f8fafc', marginBottom: '0.6rem' }}>
-                2. Prioritized Vulnerability Findings (FR-3.13 / FR-3.14)
+              <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '0.6rem' }}>
+                2. Prioritized Vulnerability Findings
               </h3>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem' }}>
                 <thead>
@@ -458,9 +458,9 @@ export const ExecutiveReportExportCenter: React.FC = () => {
                 </thead>
                 <tbody>
                   {report.top_findings.map(f => (
-                    <tr key={f.id} style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
+                    <tr key={f.id} style={{ borderBottom: '1px solid var(--border-subtle)' }}>
                       <td style={{ padding: '0.65rem 0.75rem' }}>
-                        <div style={{ fontWeight: 600, color: '#f1f5f9' }}>{f.title}</div>
+                        <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{f.title}</div>
                         <div style={{ fontSize: '0.7rem', color: 'var(--text-dim)', marginTop: '0.15rem' }}>{f.description}</div>
                       </td>
                       <td style={{ padding: '0.65rem 0.75rem' }}>
@@ -487,14 +487,14 @@ export const ExecutiveReportExportCenter: React.FC = () => {
 
             {/* Strategic Recommendations */}
             <div>
-              <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#f8fafc', marginBottom: '0.6rem' }}>
+              <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '0.6rem' }}>
                 3. Strategic Security Remediation Guidance
               </h3>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                 {report.recommendations.map((rec, idx) => (
-                  <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.6rem', background: 'rgba(15,23,42,0.6)', padding: '0.65rem 0.85rem', borderRadius: '8px' }}>
+                  <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.6rem', background: 'var(--bg-elevated)', padding: '0.65rem 0.85rem', borderRadius: '8px' }}>
                     <CheckCircle2 size={15} color="#10b981" style={{ flexShrink: 0, marginTop: '2px' }} />
-                    <span style={{ fontSize: '0.8rem', color: '#cbd5e1' }}>{rec}</span>
+                    <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>{rec}</span>
                   </div>
                 ))}
               </div>
